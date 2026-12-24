@@ -9,108 +9,80 @@
       background: #060913;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .bg-wrap {
+    #s1-stage {
       position: absolute;
       inset: 0;
-      overflow: hidden;
+      will-change: transform;
     }
     .bg-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.72) contrast(1.08);
+      filter: brightness(0.68) contrast(1.08);
       will-change: transform;
     }
     .vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, transparent 35%, rgba(5, 8, 18, 0.85) 100%);
+      background: radial-gradient(circle at 50% 48%, transparent 32%, rgba(5, 8, 18, 0.85) 100%);
+    }
+    .char-slot {
+      position: absolute;
+      width: 360px;
+      height: 460px;
       pointer-events: none;
     }
-    .fighters-row {
+    #s1-cade-wrap { left: 210px; top: 360px; }
+    #s1-sora-wrap { right: 210px; top: 360px; }
+    #s1-vfx {
       position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+    .hud-top {
+      position: absolute;
+      top: 56px;
       left: 110px;
       right: 110px;
-      top: 120px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .card {
-      width: 520px;
-      border-radius: 24px;
-      overflow: hidden;
-      background: rgba(10, 14, 26, 0.88);
-      border: 4px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      will-change: transform, opacity;
-    }
-    .card-cade {
-      border-color: #ff4d2e;
-      box-shadow: 0 0 50px rgba(255, 77, 46, 0.45), 0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-    .card-sora {
-      border-color: #22f59a;
-      box-shadow: 0 0 50px rgba(34, 245, 154, 0.45), 0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-    .card img {
-      width: 100%;
-      height: 500px;
-      object-fit: cover;
-      display: block;
-    }
-    .card-footer {
-      padding: 18px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .char-name {
-      font-size: 32px;
+    .fighter-pill {
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 28px;
       font-weight: 900;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-    }
-    .badge {
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 22px;
-      font-weight: 800;
       letter-spacing: 0.05em;
+      background: rgba(8, 12, 24, 0.86);
+      color: #fff;
     }
-    .badge-s { background: #ff4d2e; color: #fff; }
-    .badge-f { background: #1e293b; color: #22f59a; border: 2px solid #22f59a; }
-    .vs-pill {
-      padding: 18px 34px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #facc15, #f97316);
-      color: #090d16;
-      font-size: 46px;
-      font-weight: 950;
-      letter-spacing: 0.08em;
-      box-shadow: 0 0 40px rgba(250, 204, 21, 0.65);
-      will-change: transform, opacity;
-    }
+    .pill-cade { border: 3px solid #ff4d2e; box-shadow: 0 0 24px rgba(255, 77, 46, 0.45); }
+    .pill-sora { border: 3px solid #22f59a; box-shadow: 0 0 24px rgba(34, 245, 154, 0.45); }
     .ninth-banner {
       position: absolute;
       left: 50%;
-      top: 660px;
+      top: 150px;
       transform: translateX(-50%);
       padding: 14px 36px;
       border-radius: 16px;
-      background: rgba(16, 185, 129, 0.92);
+      background: rgba(16, 185, 129, 0.94);
       color: #04130c;
-      font-size: 34px;
-      font-weight: 900;
+      font-size: 36px;
+      font-weight: 950;
       letter-spacing: 0.06em;
-      box-shadow: 0 0 45px rgba(34, 245, 154, 0.8);
+      box-shadow: 0 0 45px rgba(34, 245, 154, 0.85);
       opacity: 0;
     }
     .caption-box {
       position: absolute;
       left: 192px;
       right: 192px;
-      bottom: 88px;
+      bottom: 72px;
       text-align: center;
       pointer-events: none;
     }
@@ -118,13 +90,12 @@
       display: inline-block;
       padding: 16px 32px;
       border-radius: 16px;
-      background: rgba(6, 9, 19, 0.82);
-      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 9, 19, 0.86);
+      border: 2px solid rgba(255, 255, 255, 0.16);
       color: #ffffff;
       font-size: 38px;
       font-weight: 800;
       line-height: 1.3;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9);
       opacity: 0;
     }
     .hl-gold { color: #facc15; }
@@ -133,29 +104,18 @@
   </style>
 
   <div id="root" data-composition-id="scene-1-arena" data-start="0" data-duration="14.5" data-width="1920" data-height="1080">
-    <div class="bg-wrap">
+    <div id="s1-stage">
       <img id="s1-bg" class="bg-img" src="assets/images/arena.jpg" alt="Colosseum Arena" />
       <div class="vignette"></div>
+
+      <div id="s1-cade-wrap" class="char-slot"></div>
+      <div id="s1-sora-wrap" class="char-slot"></div>
+      <canvas id="s1-vfx" width="1920" height="1080"></canvas>
     </div>
 
-    <div class="fighters-row">
-      <div id="s1-cade" class="card card-cade">
-        <img src="assets/images/cade.jpg" alt="Cade Rank S" />
-        <div class="card-footer">
-          <span class="char-name">CADE</span>
-          <span class="badge badge-s">RANK S · FIRE (50/DAY)</span>
-        </div>
-      </div>
-
-      <div id="s1-vs" class="vs-pill">VS</div>
-
-      <div id="s1-sora" class="card card-sora">
-        <img src="assets/images/sora.jpg" alt="Sora Rank F" />
-        <div class="card-footer">
-          <span class="char-name">SORA</span>
-          <span class="badge badge-f">RANK F · HEAL (8/DAY)</span>
-        </div>
-      </div>
+    <div class="hud-top">
+      <div class="fighter-pill pill-cade">CADE · RANK S FIRE (50/DAY)</div>
+      <div class="fighter-pill pill-sora">SORA · RANK F HEAL (8/DAY)</div>
     </div>
 
     <div id="s1-ninth" class="ninth-banner">9TH FIREBALL — HEALED!</div>
@@ -169,25 +129,107 @@
 
   <script>
     (function () {
+      const H = window.HFChars;
+      const cade = H.createRig(document.getElementById("s1-cade-wrap"), "cade", "s1c");
+      const sora = H.createRig(document.getElementById("s1-sora-wrap"), "sora", "s1s");
+      // Flip Sora to face left toward Cade
+      gsap.set(sora.body, { scaleX: -1, transformOrigin: "0px 0px" });
+
+      const canvas = document.getElementById("s1-vfx");
+      const ctx = canvas.getContext("2d");
+      const stage = document.getElementById("s1-stage");
+
       const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
 
-      tl.fromTo("#s1-bg", { scale: 1.0 }, { scale: 1.09, duration: 14.5, ease: "none" }, 0);
-      tl.fromTo("#s1-cade", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.2);
-      tl.fromTo("#s1-sora", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.35);
-      tl.fromTo("#s1-vs", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0.55);
+      tl.fromTo("#s1-bg", { scale: 1.0 }, { scale: 1.08, duration: 14.5, ease: "none" }, 0);
 
-      // Ninth fireball healed pop
-      tl.fromTo("#s1-ninth", { y: 24, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 10.6);
+      // Entrance dash
+      tl.fromTo("#s1-cade-wrap", { x: -160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.1);
+      tl.fromTo("#s1-sora-wrap", { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.15);
 
-      // Captions synced to vo1.mp3 (13.896s)
+      // Cade charges fire fist and throws fireball #1 at t=4.2
+      tl.to(cade.fistGlow, { opacity: 0.9, duration: 0.4 }, 3.6);
+      tl.to(cade.armR, { rotation: -115, transformOrigin: "0px 0px", duration: 0.35, ease: "power2.out" }, 3.7);
+      tl.to(cade.armR, { rotation: 25, duration: 0.2, ease: "power4.in" }, 4.15);
+      // Sora ducks fireball #1
+      tl.to(sora.body, { y: 45, duration: 0.22, ease: "power2.out" }, 4.55);
+      tl.to(sora.body, { y: 0, duration: 0.3, ease: "power2.inOut" }, 4.95);
+
+      // Cade throws fireball #2 at t=6.5
+      tl.to(cade.armR, { rotation: -115, duration: 0.3 }, 6.1);
+      tl.to(cade.armR, { rotation: 30, duration: 0.2, ease: "power4.in" }, 6.45);
+      // Sora leaps over fireball #2
+      tl.to(sora.body, { y: -110, duration: 0.32, ease: "power2.out" }, 6.75);
+      tl.to(sora.body, { y: 0, duration: 0.35, ease: "bounce.out" }, 7.15);
+
+      // Massive 9th fireball at t=9.2 -> hits Sora at t=10.1!
+      tl.to(cade.armR, { rotation: -130, duration: 0.45 }, 8.7);
+      tl.to(cade.armR, { rotation: 35, duration: 0.22, ease: "power4.in" }, 9.2);
+      // Sora braces & gets knocked back slightly
+      tl.to("#s1-sora-wrap", { x: 40, duration: 0.18, ease: "power2.out" }, 10.05);
+      tl.to("#s1-sora-wrap", { x: 0, duration: 0.45, ease: "power2.out" }, 10.35);
+
+      // Sora raises right arm (infinity crest) & heals!
+      tl.to(sora.armR, { rotation: -125, transformOrigin: "0px 0px", duration: 0.45, ease: "back.out(1.6)" }, 10.8);
+      tl.to(sora.aura, { opacity: 0.95, duration: 0.4 }, 10.9);
+      tl.fromTo("#s1-ninth", { y: 20, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 11.0);
+
+      // Captions synced to vo1.mp3
       tl.fromTo("#s1-cap1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 0.1);
       tl.to("#s1-cap1", { opacity: 0, duration: 0.2 }, 3.8);
-
       tl.fromTo("#s1-cap2", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 4.0);
       tl.to("#s1-cap2", { opacity: 0, duration: 0.2 }, 8.9);
-
       tl.fromTo("#s1-cap3", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 9.1);
       tl.to("#s1-cap3", { opacity: 0, duration: 0.25 }, 14.0);
+
+      // Deterministic frame update for talking, breathing, fireballs, explosions & heal dome
+      tl.to(state, {
+        t: 14.5,
+        duration: 14.5,
+        ease: "none",
+        onUpdate: function () {
+          const t = state.t;
+          // Idle breathing
+          cade.torso.setAttribute("transform", `translate(0, ${(-68 + Math.sin(t * 3.5) * 3).toFixed(2)})`);
+          sora.torso.setAttribute("transform", `translate(0, ${(-68 + Math.sin(t * 3.8 + 1) * 3).toFixed(2)})`);
+          // Talking mouths (Sora narrates throughout)
+          H.updateTalking(sora, t, [[0.2, 3.6], [4.1, 8.8], [9.2, 13.8]]);
+          H.updateTalking(cade, t, [[3.8, 4.3], [8.8, 9.3]]);
+
+          ctx.clearRect(0, 0, 1920, 1080);
+
+          // Fireball 1 (t=4.25 -> 5.05)
+          if (t >= 4.25 && t <= 5.05) {
+            const p = (t - 4.25) / 0.8;
+            H.drawFireball(ctx, 430 + p * 1200, 520 - p * 40, 34, t, 1);
+          }
+          // Fireball 2 (t=6.55 -> 7.35)
+          if (t >= 6.55 && t <= 7.35) {
+            const p = (t - 6.55) / 0.8;
+            H.drawFireball(ctx, 430 + p * 1200, 590, 36, t, 1);
+          }
+          // Massive 9th fireball (t=9.25 -> 10.05)
+          if (t >= 9.25 && t <= 10.05) {
+            const p = (t - 9.25) / 0.8;
+            H.drawFireball(ctx, 430 + p * 1080, 540, 56, t, 1);
+          }
+          // Impact explosion at t=10.05 -> 10.95
+          if (t >= 10.05 && t <= 10.95) {
+            const p = (t - 10.05) / 0.9;
+            H.drawExplosion(ctx, 1510, 540, p, 240, "rgba(255, 115, 29, ALPHA)", "rgba(255, 77, 46, ALPHA)");
+            const shake = (1 - p) * 18;
+            stage.style.transform = `translate(${(Math.sin(t * 90) * shake).toFixed(1)}px, ${(Math.cos(t * 75) * shake).toFixed(1)}px)`;
+          } else {
+            stage.style.transform = "translate(0px, 0px)";
+          }
+          // Emerald healing dome (t=11.0 -> 13.8)
+          if (t >= 11.0 && t <= 13.8) {
+            const p = (t - 11.0) / 2.8;
+            H.drawHealDome(ctx, 1530, 560, p, 270);
+          }
+        }
+      }, 0);
 
       window.__timelines["scene-1-arena"] = tl;
       tl.seek(0);

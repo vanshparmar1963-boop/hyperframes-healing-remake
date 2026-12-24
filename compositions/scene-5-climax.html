@@ -9,60 +9,45 @@
       background: #050814;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .bg-wrap { position: absolute; inset: 0; overflow: hidden; }
+    #s5-stage {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
     .bg-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.65) contrast(1.12);
+      filter: brightness(0.62) contrast(1.12);
       will-change: transform;
     }
     .vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 60% 45%, transparent 25%, rgba(4, 7, 16, 0.9) 100%);
+      background: radial-gradient(circle at 55% 45%, transparent 25%, rgba(4, 7, 16, 0.9) 100%);
     }
-    .clash-wrap {
+    .char-slot {
       position: absolute;
-      left: 120px;
-      right: 120px;
-      top: 110px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      width: 360px;
+      height: 460px;
+      top: 360px;
+      pointer-events: none;
     }
-    .cade-defeated {
-      width: 440px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 3px solid rgba(255, 77, 46, 0.5);
-      opacity: 0.72;
-      filter: saturate(0.7);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-    }
-    .cade-defeated img { width: 100%; height: 440px; object-fit: cover; display: block; }
-    .sora-hero {
-      width: 540px;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 5px solid #22f59a;
-      box-shadow: 0 0 80px rgba(34, 245, 154, 0.7), 0 24px 60px rgba(0, 0, 0, 0.8);
-    }
-    .sora-hero img { width: 100%; height: 520px; object-fit: cover; display: block; }
-    .hero-bar {
-      padding: 16px 24px;
-      background: rgba(5, 14, 12, 0.92);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 28px;
-      font-weight: 900;
-      color: #22f59a;
+    #s5-cade-wrap { left: 200px; }
+    #s5-sora-wrap { right: 200px; }
+    #s5-vfx {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
     }
     .title-block {
       position: absolute;
       left: 50%;
-      top: 250px;
+      top: 68px;
       transform: translateX(-50%);
       text-align: center;
       opacity: 0;
@@ -77,7 +62,7 @@
       font-size: 28px;
       font-weight: 900;
       letter-spacing: 0.12em;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .title-main {
       font-size: 112px;
@@ -91,7 +76,7 @@
       position: absolute;
       left: 192px;
       right: 192px;
-      bottom: 88px;
+      bottom: 72px;
       text-align: center;
     }
     .caption-line {
@@ -111,22 +96,13 @@
   </style>
 
   <div id="root" data-composition-id="scene-5-climax" data-start="54.2" data-duration="10.3" data-width="1920" data-height="1080">
-    <div class="bg-wrap">
+    <div id="s5-stage">
       <img id="s5-bg" class="bg-img" src="assets/images/arena.jpg" alt="Final Arena Showdown" />
       <div class="vignette"></div>
-    </div>
 
-    <div class="clash-wrap">
-      <div id="s5-cade" class="cade-defeated">
-        <img src="assets/images/cade.jpg" alt="Cade Exhausted" />
-      </div>
-      <div id="s5-sora" class="sora-hero">
-        <img src="assets/images/sora.jpg" alt="Sora Unlimited" />
-        <div class="hero-bar">
-          <span>SORA</span>
-          <span>50 FIREBALLS · 0 SCRATCHES</span>
-        </div>
-      </div>
+      <div id="s5-cade-wrap" class="char-slot"></div>
+      <div id="s5-sora-wrap" class="char-slot"></div>
+      <canvas id="s5-vfx" width="1920" height="1080"></canvas>
     </div>
 
     <div id="s5-title" class="title-block">
@@ -142,21 +118,90 @@
 
   <script>
     (function () {
+      const H = window.HFChars;
+      const cade = H.createRig(document.getElementById("s5-cade-wrap"), "cade", "s5c");
+      const sora = H.createRig(document.getElementById("s5-sora-wrap"), "sora", "s5s");
+      gsap.set(sora.body, { scaleX: -1, transformOrigin: "0px 0px" });
+
+      const canvas = document.getElementById("s5-vfx");
+      const ctx = canvas.getContext("2d");
+      const stage = document.getElementById("s5-stage");
       const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
 
       tl.fromTo("#s5-bg", { scale: 1.04 }, { scale: 1.12, duration: 10.3, ease: "none" }, 0);
-      tl.fromTo("#s5-cade", { x: -80, opacity: 0 }, { x: 0, opacity: 0.72, duration: 0.55, ease: "power2.out" }, 0.2);
-      tl.fromTo("#s5-sora", { x: 100, scale: 0.92, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.65, ease: "back.out(1.4)" }, 0.3);
 
-      // Final title slam
-      tl.fromTo("#s5-title", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.7)" }, 5.0);
+      // Cade unleashes fireball barrage while Sora walks calmly forward!
+      tl.to(cade.fistGlow, { opacity: 1, duration: 0.3 }, 0.8);
+      tl.to(sora.aura, { opacity: 1, duration: 0.4 }, 1.0);
+      tl.to(sora.armR, { rotation: -105, transformOrigin: "0px 0px", duration: 0.5 }, 1.2);
+      tl.to("#s5-sora-wrap", { x: -340, duration: 4.5, ease: "power1.inOut" }, 1.4);
 
-      // Captions synced to vo5.mp3 (9.216s)
+      // Sora dashes forward & Cade recoils in shock!
+      tl.to("#s5-sora-wrap", { x: -560, duration: 0.45, ease: "power4.out" }, 6.0);
+      tl.to("#s5-cade-wrap", { x: -120, opacity: 0.6, duration: 0.5, ease: "power2.out" }, 6.2);
+      tl.fromTo("#s5-title", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.7)" }, 5.6);
+
+      // Captions
       tl.fromTo("#s5-cap1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 0.1);
       tl.to("#s5-cap1", { opacity: 0, duration: 0.2 }, 4.1);
-
       tl.fromTo("#s5-cap2", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 4.3);
       tl.to("#s5-cap2", { opacity: 0, duration: 0.3 }, 9.6);
+
+      const fireTimes = [1.4, 2.2, 3.0, 3.8, 4.6];
+
+      tl.to(state, {
+        t: 10.3,
+        duration: 10.3,
+        ease: "none",
+        onUpdate: function () {
+          const t = state.t;
+          H.updateTalking(sora, t, [[0.2, 9.4]]);
+          H.updateTalking(cade, t, [[1.2, 4.8]]);
+
+          // Walking leg swing while Sora advances (t=1.4 -> 5.9)
+          if (t >= 1.4 && t <= 5.9) {
+            const swing = Math.sin((t - 1.4) * 7.5) * 18;
+            sora.legL.setAttribute("transform", `translate(-26, 48) rotate(${swing.toFixed(1)})`);
+            sora.legR.setAttribute("transform", `translate(26, 48) rotate(${(-swing).toFixed(1)})`);
+          } else {
+            sora.legL.setAttribute("transform", "translate(-26, 48)");
+            sora.legR.setAttribute("transform", "translate(26, 48)");
+          }
+
+          ctx.clearRect(0, 0, 1920, 1080);
+
+          let shake = 0;
+          const soraX = t < 1.4 ? 1540 : t < 5.9 ? 1540 - ((t - 1.4) / 4.5) * 340 : 1200;
+
+          // Fireball barrage + barrier shatter
+          for (let i = 0; i < fireTimes.length; i++) {
+            const ft = fireTimes[i];
+            if (t >= ft && t <= ft + 0.55) {
+              const p = (t - ft) / 0.55;
+              const fx = 420 + p * (soraX - 520);
+              const fy = 520 + (i % 2 === 0 ? -30 : 30);
+              H.drawFireball(ctx, fx, fy, 38, t, 1);
+            }
+            if (t >= ft + 0.55 && t <= ft + 1.1) {
+              const ep = (t - (ft + 0.55)) / 0.55;
+              H.drawExplosion(ctx, soraX - 100, 520 + (i % 2 === 0 ? -30 : 30), ep, 160, "rgba(34, 245, 154, ALPHA)", "rgba(255, 77, 46, ALPHA)");
+              shake = Math.max(shake, (1 - ep) * 10);
+            }
+          }
+
+          // Final emerald shockwave at t=6.0 -> 8.5
+          if (t >= 6.0 && t <= 8.5) {
+            const p = (t - 6.0) / 2.5;
+            H.drawHealDome(ctx, 1060, 540, p, 520);
+            shake = Math.max(shake, (1 - p) * 16);
+          }
+
+          stage.style.transform = shake > 0
+            ? `translate(${(Math.sin(t * 85) * shake).toFixed(1)}px, ${(Math.cos(t * 70) * shake).toFixed(1)}px)`
+            : "translate(0px, 0px)";
+        }
+      }, 0);
 
       window.__timelines["scene-5-climax"] = tl;
       tl.seek(0);

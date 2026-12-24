@@ -9,97 +9,61 @@
       background: #0b0a12;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .bg-wrap { position: absolute; inset: 0; overflow: hidden; }
     .bg-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.8) contrast(1.05);
+      filter: brightness(0.66) contrast(1.05);
       will-change: transform;
     }
     .vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 55% 45%, transparent 35%, rgba(8, 6, 14, 0.85) 100%);
+      background: radial-gradient(circle at 50% 45%, transparent 32%, rgba(8, 6, 14, 0.86) 100%);
     }
-    .sora-inset {
+    .char-slot {
       position: absolute;
-      left: 110px;
-      top: 130px;
-      width: 390px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 3px solid #22f59a;
-      background: rgba(8, 12, 22, 0.9);
-      box-shadow: 0 0 40px rgba(34, 245, 154, 0.4), 0 20px 50px rgba(0, 0, 0, 0.7);
-      opacity: 0;
+      width: 360px;
+      height: 460px;
+      top: 360px;
+      pointer-events: none;
     }
-    .sora-inset img {
-      width: 100%;
-      height: 390px;
-      object-fit: cover;
-      display: block;
-    }
-    .sora-tag {
-      padding: 14px 20px;
-      font-size: 28px;
-      font-weight: 800;
-      color: #22f59a;
-      text-align: center;
-      letter-spacing: 0.04em;
+    #s3-sora-wrap { left: 320px; }
+    #s3-yuna-wrap { right: 320px; }
+    #s3-vfx {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
     }
     .tally-card {
       position: absolute;
       right: 110px;
-      top: 130px;
-      padding: 24px 36px;
+      top: 90px;
+      padding: 20px 34px;
       border-radius: 20px;
       background: rgba(10, 14, 26, 0.88);
       border: 2px solid rgba(250, 204, 21, 0.45);
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
       opacity: 0;
     }
-    .tally-label {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #facc15;
-    }
-    .tally-num {
-      font-size: 84px;
-      font-weight: 950;
-      color: #22f59a;
-      line-height: 1.05;
-      margin-top: 6px;
-      text-shadow: 0 0 30px rgba(34, 245, 154, 0.6);
-    }
-    .yuna-badge {
-      position: absolute;
-      right: 110px;
-      top: 345px;
-      padding: 12px 26px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.9);
-      border: 2px solid #fde047;
-      color: #ffffff;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      opacity: 0;
-    }
+    .tally-label { font-size: 28px; font-weight: 800; color: #facc15; }
+    .tally-num { font-size: 76px; font-weight: 950; color: #22f59a; line-height: 1.05; }
     .caption-box {
       position: absolute;
       left: 192px;
       right: 192px;
-      bottom: 88px;
+      bottom: 72px;
       text-align: center;
     }
     .caption-line {
       display: inline-block;
       padding: 16px 32px;
       border-radius: 16px;
-      background: rgba(6, 9, 19, 0.84);
+      background: rgba(6, 9, 19, 0.86);
       border: 2px solid rgba(250, 204, 21, 0.25);
       color: #ffffff;
       font-size: 38px;
@@ -113,22 +77,17 @@
   </style>
 
   <div id="root" data-composition-id="scene-3-infirmary" data-start="31.0" data-duration="15.2" data-width="1920" data-height="1080">
-    <div class="bg-wrap">
-      <img id="s3-bg" class="bg-img" src="assets/images/infirmary.jpg" alt="Infirmary and Yuna" />
-      <div class="vignette"></div>
-    </div>
+    <img id="s3-bg" class="bg-img" src="assets/images/infirmary.jpg" alt="Infirmary" />
+    <div class="vignette"></div>
 
-    <div id="s3-sora" class="sora-inset">
-      <img src="assets/images/sora.jpg" alt="Sora Healer" />
-      <div class="sora-tag">INFIRMARY · SECRET HEALS</div>
-    </div>
+    <div id="s3-sora-wrap" class="char-slot"></div>
+    <div id="s3-yuna-wrap" class="char-slot"></div>
+    <canvas id="s3-vfx" width="1920" height="1080"></canvas>
 
     <div id="s3-tally" class="tally-card">
       <div class="tally-label">HEALED IN ONE DAY</div>
       <div id="s3-count" class="tally-num">8</div>
     </div>
-
-    <div id="s3-yuna" class="yuna-badge">YUNA · RANK S LIGHTNING</div>
 
     <div class="caption-box">
       <div id="s3-cap1" class="caption-line">Rank F students don't fight. They locked me in the <span class="hl-gold">infirmary</span>.</div>
@@ -139,33 +98,81 @@
 
   <script>
     (function () {
-      const tl = gsap.timeline({ paused: true });
+      const H = window.HFChars;
+      const sora = H.createRig(document.getElementById("s3-sora-wrap"), "sora", "s3s");
+      const yuna = H.createRig(document.getElementById("s3-yuna-wrap"), "yuna", "s3y");
+      gsap.set(yuna.body, { scaleX: -1, transformOrigin: "0px 0px" });
+
+      const canvas = document.getElementById("s3-vfx");
+      const ctx = canvas.getContext("2d");
       const counter = { val: 8 };
       const countEl = document.getElementById("s3-count");
 
-      tl.fromTo("#s3-bg", { scale: 1.02, x: 0 }, { scale: 1.1, x: -24, duration: 15.2, ease: "none" }, 0);
-      tl.fromTo("#s3-sora", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.3);
-      tl.fromTo("#s3-yuna", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 4.5);
-      tl.fromTo("#s3-tally", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 9.2);
+      const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
 
+      tl.fromTo("#s3-bg", { scale: 1.02 }, { scale: 1.08, duration: 15.2, ease: "none" }, 0);
+      tl.fromTo("#s3-sora-wrap", { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6 }, 0.2);
+      tl.fromTo("#s3-yuna-wrap", { x: 140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6 }, 3.8);
+
+      // Yuna holds out injured arm; Sora walks closer and casts healing stream!
+      tl.to(yuna.armR, { rotation: -70, transformOrigin: "0px 0px", duration: 0.5 }, 4.5);
+      tl.to("#s3-sora-wrap", { x: 240, duration: 0.9, ease: "power2.inOut" }, 6.0);
+      tl.to(sora.armR, { rotation: -85, transformOrigin: "0px 0px", duration: 0.45 }, 6.8);
+      tl.to(sora.aura, { opacity: 0.85, duration: 0.4 }, 7.0);
+
+      // Tally counter 8 -> 60
+      tl.fromTo("#s3-tally", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45 }, 9.2);
       tl.to(counter, {
         val: 60,
         duration: 2.6,
         ease: "power2.out",
-        onUpdate: function () {
-          countEl.textContent = Math.round(counter.val);
-        }
+        onUpdate: function () { countEl.textContent = Math.round(counter.val); }
       }, 9.6);
 
-      // Captions synced to vo3.mp3 (14.592s)
+      // Yuna grabs Sora's wrist at t=13.0
+      tl.to("#s3-yuna-wrap", { x: -220, duration: 0.55, ease: "power3.out" }, 12.8);
+
+      // Captions
       tl.fromTo("#s3-cap1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 0.1);
       tl.to("#s3-cap1", { opacity: 0, duration: 0.2 }, 4.0);
-
       tl.fromTo("#s3-cap2", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 4.2);
       tl.to("#s3-cap2", { opacity: 0, duration: 0.2 }, 9.6);
-
       tl.fromTo("#s3-cap3", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 9.8);
       tl.to("#s3-cap3", { opacity: 0, duration: 0.25 }, 14.7);
+
+      tl.to(state, {
+        t: 15.2,
+        duration: 15.2,
+        ease: "none",
+        onUpdate: function () {
+          const t = state.t;
+          H.updateTalking(sora, t, [[0.2, 4.0], [9.8, 14.5]]);
+          H.updateTalking(yuna, t, [[4.3, 9.4]]);
+
+          ctx.clearRect(0, 0, 1920, 1080);
+
+          // Lightning sparks on Yuna's injured arm (t=4.2 -> 9.0)
+          if (t >= 4.2 && t <= 9.0) {
+            const seed = Math.floor(t * 24);
+            H.drawLightning(ctx, 1340, 520, 1430, 610, seed, "#fde047");
+            H.drawLightning(ctx, 1380, 500, 1460, 580, seed + 7, "#c084fc");
+          }
+
+          // Healing energy stream from Sora to Yuna (t=7.0 -> 12.2)
+          if (t >= 7.0 && t <= 12.2) {
+            for (let i = 0; i < 10; i++) {
+              const p = ((t - 7.0) * 1.4 + i * 0.1) % 1;
+              const hx = 780 + p * 540;
+              const hy = 540 + Math.sin(p * Math.PI * 2 + i) * 28;
+              ctx.fillStyle = "rgba(34, 245, 154, 0.85)";
+              ctx.beginPath();
+              ctx.arc(hx, hy, 8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }, 0);
 
       window.__timelines["scene-3-infirmary"] = tl;
       tl.seek(0);
