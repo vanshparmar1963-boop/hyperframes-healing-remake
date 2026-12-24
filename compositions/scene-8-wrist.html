@@ -1,0 +1,74 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #040d0a; font-family: 'Inter', system-ui, sans-serif; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s8-vfx { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    #s8-card { position: absolute; right: 90px; top: 105px; width: 250px; height: 250px; border-radius: 28px; background: rgba(4,16,12,0.88); border: 4px solid #22f59a; box-shadow: 0 0 55px rgba(34,245,154,0.65); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+    #s8-glyph { font-size: 132px; font-weight: 950; color: #22f59a; line-height: 1; text-shadow: 0 0 32px rgba(34,245,154,0.9); }
+    #s8-badge { margin-top: 6px; padding: 6px 18px; border-radius: 999px; background: #facc15; color: #05110b; font-size: 22px; font-weight: 950; letter-spacing: 0.08em; opacity: 0; }
+    .cap-wrap { position: absolute; left: 100px; right: 100px; bottom: 32px; text-align: center; pointer-events: none; }
+    .cap-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 14px; background: rgba(4,12,10,0.88); border: 2px solid rgba(34,245,154,0.4); color: #fff; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .spk { padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="scene-8-wrist" data-start="184.246" data-duration="20.93" data-width="1280" data-height="720">
+    <img id="s8-bg" class="bg-img" src="assets/images/wrist.jpg" alt="Wrist Infinity Reveal" />
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 48% 48%, transparent 26%, rgba(2,10,8,0.8) 100%);"></div>
+    <canvas id="s8-vfx" width="1280" height="720"></canvas>
+    <div id="s8-card">
+      <div id="s8-glyph">8</div>
+      <div id="s8-badge">UNLIMITED</div>
+    </div>
+    <div class="cap-wrap">
+      <div id="s8-cap" class="cap-pill"><span id="s8-spk" class="spk">SORA</span><span id="s8-txt"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var E = window.HFEngine;
+      var bg = document.getElementById("s8-bg");
+      var card = document.getElementById("s8-card");
+      var glyph = document.getElementById("s8-glyph");
+      var badge = document.getElementById("s8-badge");
+      var ctx = document.getElementById("s8-vfx").getContext("2d");
+      var capBox = document.getElementById("s8-cap");
+      var capSpk = document.getElementById("s8-spk");
+      var capTxt = document.getElementById("s8-txt");
+
+      var cues = [
+        [0.35, 10.65, "SORA", "My wrist still showed eight. Yuna grabbed my sleeve and turned it sideways."],
+        [11.00, 19.78, "YUNA", "That isn't an eight. It's infinity. Never go past eight in front of them."]
+      ];
+
+      var tl = gsap.timeline({ paused: true });
+      var state = { t: 0 };
+      tl.to(state, {
+        t: 20.93, duration: 20.93, ease: "none",
+        onUpdate: function () {
+          var t = state.t;
+          E.updateCaption(capBox, capSpk, capTxt, t, cues);
+          bg.style.transform = "scale(" + E.lerp(1.0, 1.15, t / 20.93).toFixed(3) + ")";
+
+          card.style.opacity = t >= 1.2 ? E.clamp((t - 1.2) / 0.5, 0, 1).toFixed(2) : "0";
+          var rotP = E.clamp((t - 12.2) / 1.1, 0, 1);
+          var easeRot = rotP < 0.5 ? 2 * rotP * rotP : 1 - Math.pow(-2 * rotP + 2, 2) / 2;
+          glyph.style.transform = "rotate(" + (easeRot * 90).toFixed(1) + "deg) scale(" + (1 + easeRot * 0.14).toFixed(2) + ")";
+          badge.style.opacity = t >= 13.5 ? E.clamp((t - 13.5) / 0.45, 0, 1).toFixed(2) : "0";
+
+          ctx.clearRect(0, 0, 1280, 720);
+          E.drawAmbient(ctx, 1280, 720, t, 32, "#22f59a", 12, -32, 3.8, 72);
+          E.drawRuneCircle(ctx, 640, 360, 210, 210, t * 0.55, 0.35 + easeRot * 0.45, "#22f59a");
+          if (t >= 12.4 && t <= 16.5) {
+            E.drawHealDome(ctx, 640, 360, (t - 12.4) / 4.1, 460, t);
+          }
+          if (t >= 13.2 && t <= 14.5) {
+            E.drawSpeedLines(ctx, 1280, 720, 0.42 * (1 - (t - 13.2) / 1.3), Math.floor(t * 20), "#22f59a");
+          }
+        }
+      }, 0);
+
+      window.__timelines["scene-8-wrist"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

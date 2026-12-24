@@ -1,0 +1,141 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #030712; font-family: 'Inter', system-ui, sans-serif; }
+    #s6-cam { position: absolute; inset: 0; width: 1280px; height: 720px; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s6-eyes, #s6-actors, #s6-vfx { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    #s6-flash { position: absolute; inset: 0; background: #22f59a; opacity: 0; pointer-events: none; }
+    #s6-banner { position: absolute; top: 68px; left: 0; right: 0; text-align: center; opacity: 0; pointer-events: none; }
+    #s6-banner span { display: inline-block; padding: 10px 34px; border-radius: 14px; font-size: 36px; font-weight: 950; letter-spacing: 0.1em; color: #031512; background: linear-gradient(135deg, #38bdf8, #22f59a); box-shadow: 0 0 42px rgba(34,245,154,0.85); }
+    .cap-wrap { position: absolute; left: 100px; right: 100px; bottom: 32px; text-align: center; pointer-events: none; }
+    .cap-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 14px; background: rgba(4,9,18,0.88); border: 2px solid rgba(56,189,248,0.32); color: #fff; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .spk { padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="scene-6-awake" data-start="126.178" data-duration="26.824" data-width="1280" data-height="720">
+    <div id="s6-cam">
+      <img id="s6-bg" class="bg-img" src="assets/images/statue.jpg" alt="Six-Eyed Statue Night" />
+      <!-- Exact calibrated 6 eye masks/flares mapped from zoom_statue.jpg (1280x720) -->
+      <svg id="s6-eyes" viewBox="0 0 1280 720">
+        <!-- Dark covers hide the cyan eyes until each snaps open! -->
+        <ellipse id="n-m1" cx="705" cy="264" rx="14" ry="8" fill="#070c14"/>
+        <ellipse id="n-m2" cx="734" cy="262" rx="14" ry="8" fill="#070c14"/>
+        <ellipse id="n-m3" cx="705" cy="274" rx="14" ry="8" fill="#070c14"/>
+        <ellipse id="n-m4" cx="734" cy="273" rx="14" ry="8" fill="#070c14"/>
+        <ellipse id="n-m5" cx="706" cy="285" rx="14" ry="8" fill="#070c14"/>
+        <ellipse id="n-m6" cx="734" cy="284" rx="14" ry="8" fill="#070c14"/>
+      </svg>
+      <div id="s6-actors"></div>
+      <canvas id="s6-vfx" width="1280" height="720"></canvas>
+    </div>
+    <div id="s6-flash"></div>
+    <div id="s6-banner"><span>ALL SIX EYES OPENED</span></div>
+    <div class="cap-wrap">
+      <div id="s6-cap" class="cap-pill"><span id="s6-spk" class="spk">SORA</span><span id="s6-txt"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var E = window.HFEngine;
+      var actors = document.getElementById("s6-actors");
+      var sora = E.createActor(actors, "s6-sora", "sora", 295, { cape: false });
+      var cam = document.getElementById("s6-cam");
+      var flash = document.getElementById("s6-flash");
+      var banner = document.getElementById("s6-banner");
+      var ctx = document.getElementById("s6-vfx").getContext("2d");
+      var capBox = document.getElementById("s6-cap");
+      var capSpk = document.getElementById("s6-spk");
+      var capTxt = document.getElementById("s6-txt");
+      var masks = ["n-m1","n-m2","n-m3","n-m4","n-m5","n-m6"];
+
+      var cues = [
+        [0.35, 10.14, "SORA", "That night, I crept back inside the empty hall for my forgotten bag."],
+        [10.49, 19.08, "SORA", "Suddenly the air froze. One by one, all six eyes snapped open—at me."],
+        [19.43, 25.67, "SORA", "Emerald light erupted beneath my boots. Something ancient had woken up."]
+      ];
+
+      var tl = gsap.timeline({ paused: true });
+      var state = { t: 0 };
+      tl.to(state, {
+        t: 26.824, duration: 26.824, ease: "none",
+        onUpdate: function () {
+          var t = state.t;
+          E.updateCaption(capBox, capSpk, capTxt, t, cues);
+
+          // Sora creeps inside moonlit hall, pauses, then levitates during awakening!
+          var sx = t < 8.5 ? E.lerp(240, 620, t / 8.5) : 620;
+          var sWalk = t < 8.5 ? 0.75 : 0;
+          var sJump = 0, sAura = 0.08, sRot = 0;
+          if (t >= 19.0) {
+            var ap = E.easeOut((t - 19.0) / 1.8);
+            sJump = ap * 95 + Math.sin(t * 2.8) * 10 * ap;
+            sAura = 1.0;
+            sora.setVariant("sora_awake");
+          } else {
+            sora.setVariant("sora");
+          }
+          sora.update({ x: sx, y: 605, jump: sJump, facing: 1, walk: sWalk, aura: sAura, talk: (t >= 0.4 && t <= 25.5), rot: sRot, t: t, seed: 4 });
+
+          // Uncover each eye sequentially 11.8s -> 15.8s!
+          for (var i = 0; i < 6; i++) {
+            var el = document.getElementById(masks[i]);
+            var openT = 11.8 + i * 0.65;
+            el.setAttribute("opacity", t < openT ? "1" : E.clamp(1 - (t - openT) / 0.25, 0, 1).toFixed(2));
+          }
+
+          // Awakening flash & shake
+          if (t >= 19.2 && t <= 19.55) {
+            flash.style.opacity = (0.55 * (1 - (t - 19.2) / 0.35)).toFixed(2);
+          } else {
+            flash.style.opacity = "0";
+          }
+          var shake = (t >= 19.1 && t <= 20.6) ? (1 - (t - 19.1) / 1.5) * 12 : 0;
+          cam.style.transform = shake > 0.2
+            ? "translate(" + (Math.sin(t * 80) * shake).toFixed(1) + "px," + (Math.cos(t * 65) * shake).toFixed(1) + "px)"
+            : "translate(0px,0px)";
+
+          banner.style.opacity = (t >= 15.8 && t <= 25.8) ? E.clamp(Math.min((t - 15.8) / 0.4, (25.8 - t) / 0.5), 0, 1).toFixed(2) : "0";
+
+          ctx.clearRect(0, 0, 1280, 720);
+          E.drawAmbient(ctx, 1280, 720, t, 26, "#7dd3fc", 10, -24, 3.0, 19);
+
+          // Beams from statue eyes straight down to Sora!
+          if (t >= 15.2) {
+            var ba = E.clamp((t - 15.2) / 0.8, 0, 1) * (t >= 19.2 ? 0.55 : 0.35);
+            ctx.save();
+            ctx.globalAlpha = ba;
+            var g = ctx.createLinearGradient(720, 270, sx, 480);
+            g.addColorStop(0, "rgba(56,189,248,0.95)");
+            g.addColorStop(1, "rgba(34,245,154,0.1)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(695, 270); ctx.lineTo(745, 270);
+            ctx.lineTo(sx + 160, 620); ctx.lineTo(sx - 160, 620);
+            ctx.closePath(); ctx.fill();
+            ctx.restore();
+          }
+
+          // Awakening emerald pillar + rune circle + rising orbs
+          if (t >= 19.0) {
+            var p = E.clamp((t - 19.0) / 1.2, 0, 1);
+            var gp = ctx.createLinearGradient(sx - 170, 0, sx + 170, 0);
+            gp.addColorStop(0, "rgba(34,245,154,0)");
+            gp.addColorStop(0.5, "rgba(34,245,154," + (0.38 * p).toFixed(2) + ")");
+            gp.addColorStop(1, "rgba(34,245,154,0)");
+            ctx.fillStyle = gp; ctx.fillRect(sx - 170, 0, 340, 720);
+
+            E.drawRuneCircle(ctx, sx, 608, 165, 42, t * 1.6, p * 0.95, "#22f59a");
+            E.drawRuneCircle(ctx, sx, 608, 225, 58, -t * 0.9, p * 0.55, "#38bdf8");
+            E.drawAmbient(ctx, 1280, 720, t, 36, "#22f59a", 0, -180, 4.5, 66);
+            if (t <= 21.8) {
+              E.drawHealDome(ctx, sx, 460, (t - 19.0) / 2.8, 280, t);
+            }
+          }
+        }
+      }, 0);
+
+      window.__timelines["scene-6-awake"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

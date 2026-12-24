@@ -1,0 +1,91 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #1c0f08; font-family: 'Inter', system-ui, sans-serif; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s3-actors, #s3-vfx { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    .loc-card { position: absolute; top: 30px; right: 56px; padding: 10px 22px; border-radius: 12px; background: rgba(28,12,8,0.85); border: 2px solid #facc15; text-align: right; opacity: 0; }
+    .loc-card .k { font-size: 20px; font-weight: 900; color: #facc15; letter-spacing: 0.12em; }
+    .loc-card .v { font-size: 26px; font-weight: 900; color: #fff; }
+    .cap-wrap { position: absolute; left: 100px; right: 100px; bottom: 32px; text-align: center; pointer-events: none; }
+    .cap-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 14px; background: rgba(14,8,8,0.88); border: 2px solid rgba(255,107,74,0.38); color: #fff; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .spk { padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="scene-3-palace" data-start="42.234" data-duration="25.004" data-width="1280" data-height="720">
+    <img id="s3-bg" class="bg-img" src="assets/images/bg_mansion.jpg" alt="Ashford Golden Palace" />
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%, transparent 30%, rgba(28,10,6,0.5) 100%);"></div>
+    <div id="s3-actors"></div>
+    <canvas id="s3-vfx" width="1280" height="720"></canvas>
+    <div id="s3-loc" class="loc-card">
+      <div class="k">CHAPTER 2 · RIVAL</div>
+      <div class="v">ASHFORD GOLDEN PALACE</div>
+    </div>
+    <div class="cap-wrap">
+      <div id="s3-cap" class="cap-pill"><span id="s3-spk" class="spk">SORA</span><span id="s3-txt"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var E = window.HFEngine;
+      var actors = document.getElementById("s3-actors");
+      var cade = E.createActor(actors, "s3-cade", "cade_noble", 355, { cape: true, crown: true });
+      var bg = document.getElementById("s3-bg");
+      var loc = document.getElementById("s3-loc");
+      var ctx = document.getElementById("s3-vfx").getContext("2d");
+      var capBox = document.getElementById("s3-cap");
+      var capSpk = document.getElementById("s3-spk");
+      var capTxt = document.getElementById("s3-txt");
+
+      var cues = [
+        [0.35, 10.9, "SORA", "Half a kingdom away, Cade was born inside the Ashford Golden Palace."],
+        [11.28, 18.77, "CADE", "Weakness is a choice. Everyone will kneel before the Ashford name."],
+        [19.12, 24.35, "SORA", "One mended wounds in the mud. The other burned the sky for applause."]
+      ];
+
+      var tl = gsap.timeline({ paused: true });
+      var state = { t: 0 };
+      tl.to(state, {
+        t: 25.004, duration: 25.004, ease: "none",
+        onUpdate: function () {
+          var t = state.t;
+          E.updateCaption(capBox, capSpk, capTxt, t, cues);
+
+          bg.style.transform = "scale(" + E.lerp(1.02, 1.12, t / 25.0).toFixed(3) + ") translateX(" + E.lerp(0, 26, t / 25.0).toFixed(1) + "px)";
+          loc.style.opacity = (t < 0.6 ? t / 0.6 : t > 7.5 ? E.clamp(1 - (t - 7.5) / 0.6, 0, 1) : 1).toFixed(2);
+
+          // Cade struts down the marble courtyard with flowing crimson cape & golden crown, conjuring orbiting flames
+          var cx = t < 5.5 ? E.lerp(1060, 680, t / 5.5) : 680;
+          var walk = t < 5.5 ? 0.85 : 0;
+          var talking = t >= 11.28 && t <= 18.77;
+          var aura = t >= 11.0 ? 0.92 : 0.4;
+          var rot = talking ? Math.sin(t * 2.5) * 3 : 0;
+          cade.update({ x: cx, y: 610, facing: -1, walk: walk, rot: rot, aura: aura, talk: talking, t: t, seed: 5 });
+
+          ctx.clearRect(0, 0, 1280, 720);
+          // Gold luxury sparkles & rising embers
+          E.drawAmbient(ctx, 1280, 720, t, 32, "#facc15", -12, -28, 3.6, 31);
+          E.drawAmbient(ctx, 1280, 720, t, 18, "#ff6b4a", 18, -50, 3.2, 41);
+
+          // Orbiting crimson fireballs circling Cade as he boasts!
+          if (t >= 11.0) {
+            for (var i = 0; i < 3; i++) {
+              var ang = t * 2.3 + i * (Math.PI * 2 / 3);
+              var fx = cx + Math.cos(ang) * 165;
+              var fy = 445 + Math.sin(ang) * 48;
+              E.drawFireball(ctx, fx, fy, 18, t, Math.sin(ang) >= 0 ? -1 : 1);
+            }
+            E.drawRuneCircle(ctx, cx, 614, 145, 36, -t * 1.1, 0.72, "#f97316");
+          }
+          // Fire pillar flex on final line
+          if (t >= 19.2 && t <= 22.8) {
+            E.drawFirePillar(ctx, cx - 260, 620, 110, 560, (t - 19.2) / 3.6, t);
+            E.drawFirePillar(ctx, cx + 260, 620, 110, 560, (t - 19.2) / 3.6, t);
+          }
+        }
+      }, 0);
+
+      window.__timelines["scene-3-palace"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

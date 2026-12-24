@@ -1,0 +1,773 @@
+{
+  "scenes": {
+    "scene-1-hook": {
+      "start": 0.0,
+      "duration": 14.796,
+      "end": 14.796,
+      "lines": [
+        {
+          "id": "s1_01",
+          "file": "assets/audio/v2/s1_01.mp3",
+          "duration": 13.296,
+          "scene": "scene-1-hook",
+          "speaker": "SORA",
+          "caption": "He threw the ninth fireball... and I healed that, too.",
+          "text": "My healing ability was ranked the worst in the entire academy. Cade throws Rank-S fire fifty times a day. Nobody lasts past three. I was only supposed to heal eight times. He threw the ninth... and I healed that, too.",
+          "start_abs": 0.35,
+          "start_local": 0.35,
+          "end_local": 13.646
+        }
+      ]
+    },
+    "scene-2-village": {
+      "start": 14.796,
+      "duration": 27.438,
+      "end": 42.234,
+      "lines": [
+        {
+          "id": "s2_01",
+          "file": "assets/audio/v2/s2_01.mp3",
+          "duration": 11.76,
+          "scene": "scene-2-village",
+          "speaker": "SORA",
+          "caption": "Oakhaven wasn't on any royal map. Just dirt roads, wooden cottages, and sunrise labor.",
+          "text": "To understand how I broke the limit, you have to know where I was born. Oakhaven wasn't on any royal map. Just dirt roads, wooden cottages, and families working from sunrise until dark.",
+          "start_abs": 15.146,
+          "start_local": 0.35,
+          "end_local": 12.11
+        },
+        {
+          "id": "s2_02",
+          "file": "assets/audio/v2/s2_02.mp3",
+          "duration": 14.328,
+          "scene": "scene-2-village",
+          "speaker": "SORA",
+          "caption": "We didn't have golden armor. We learned you never stop healing just because you're tired.",
+          "text": "We didn't have golden armor or famous bloodlines. When someone scraped a knee or caught a fever, we shared herbs, stitched bandages, and kept walking. That's where I learned what healing really means\u2014you never stop just because you're tired.",
+          "start_abs": 27.256,
+          "start_local": 12.46,
+          "end_local": 26.788
+        }
+      ]
+    },
+    "scene-3-palace": {
+      "start": 42.234,
+      "duration": 25.004,
+      "end": 67.238,
+      "lines": [
+        {
+          "id": "s3_01",
+          "file": "assets/audio/v2/s3_01.mp3",
+          "duration": 10.584,
+          "scene": "scene-3-palace",
+          "speaker": "SORA",
+          "caption": "Half a kingdom away, Cade was born inside the Ashford Golden Palace.",
+          "text": "Half a kingdom away, Cade was born inside the Ashford Golden Palace. Marble towers, velvet stairs, and a family line famous for roaring crimson flames.",
+          "start_abs": 42.584,
+          "start_local": 0.35,
+          "end_local": 10.934
+        },
+        {
+          "id": "s3_02",
+          "file": "assets/audio/v2/s3_02.mp3",
+          "duration": 7.488,
+          "scene": "scene-3-palace",
+          "speaker": "CADE",
+          "caption": "Weakness is a choice. Everyone will kneel before the Ashford name.",
+          "text": "Weakness is a choice. Fire burns everything unworthy\u2014and at the Royal Academy, everyone will kneel before the Ashford name.",
+          "start_abs": 53.518,
+          "start_local": 11.284,
+          "end_local": 18.772
+        },
+        {
+          "id": "s3_03",
+          "file": "assets/audio/v2/s3_03.mp3",
+          "duration": 5.232,
+          "scene": "scene-3-palace",
+          "speaker": "SORA",
+          "caption": "One grew up mending wounds in the mud. The other burned the sky for applause.",
+          "text": "One of us grew up mending wounds in the mud. The other grew up burning the sky for applause.",
+          "start_abs": 61.356,
+          "start_local": 19.122,
+          "end_local": 24.354
+        }
+      ]
+    },
+    "scene-4-gate": {
+      "start": 67.238,
+      "duration": 21.5,
+      "end": 88.738,
+      "lines": [
+        {
+          "id": "s4_01",
+          "file": "assets/audio/v2/s4_01.mp3",
+          "duration": 9.6,
+          "scene": "scene-4-gate",
+          "speaker": "SORA",
+          "caption": "Rich nobles arrived in golden carriages. I arrived with one faded bag.",
+          "text": "At fifteen, the kingdom sent us both across the academy bridge. Rich nobles arrived in golden carriages. I arrived with one faded bag.",
+          "start_abs": 67.588,
+          "start_local": 0.35,
+          "end_local": 9.95
+        },
+        {
+          "id": "s4_02",
+          "file": "assets/audio/v2/s4_02.mp3",
+          "duration": 6.096,
+          "scene": "scene-4-gate",
+          "speaker": "CADE",
+          "caption": "Out of my way, village rat. This academy isn't for peasants.",
+          "text": "Out of my way, village rat. The academy doesn't waste classrooms on people who look like they belong in a garden.",
+          "start_abs": 77.538,
+          "start_local": 10.3,
+          "end_local": 16.396
+        },
+        {
+          "id": "s4_03",
+          "file": "assets/audio/v2/s4_03.mp3",
+          "duration": 4.104,
+          "scene": "scene-4-gate",
+          "speaker": "SORA",
+          "caption": "I didn't argue. I just kept walking straight toward the Great Hall.",
+          "text": "I didn't argue. I just kept walking straight toward the Great Hall.",
+          "start_abs": 83.984,
+          "start_local": 16.746,
+          "end_local": 20.85
+        }
+      ]
+    },
+    "scene-5-ceremony": {
+      "start": 88.738,
+      "duration": 37.44,
+      "end": 126.178,
+      "lines": [
+        {
+          "id": "s5_01",
+          "file": "assets/audio/v2/s5_01.mp3",
+          "duration": 8.376,
+          "scene": "scene-5-ceremony",
+          "speaker": "ARBITER",
+          "caption": "One eye is Rank F. Six eyes... Rank S.",
+          "text": "Step forward and kneel before the Six-Eyed Guardian. One eye is Rank F. Six eyes... Rank S.",
+          "start_abs": 89.088,
+          "start_local": 0.35,
+          "end_local": 8.726
+        },
+        {
+          "id": "s5_02",
+          "file": "assets/audio/v2/s5_02.mp3",
+          "duration": 7.8,
+          "scene": "scene-5-ceremony",
+          "speaker": "SORA",
+          "caption": "The moment Cade knelt, all six eyes exploded in orange flame.",
+          "text": "Cade stepped onto the red carpet like he already owned it. The moment he knelt, all six eyes exploded in orange flame.",
+          "start_abs": 97.814,
+          "start_local": 9.076,
+          "end_local": 16.876
+        },
+        {
+          "id": "s5_03",
+          "file": "assets/audio/v2/s5_03.mp3",
+          "duration": 6.576,
+          "scene": "scene-5-ceremony",
+          "speaker": "ARBITER",
+          "caption": "Cade Ashford! Fire magic, fifty uses per day. Rank S!",
+          "text": "Cade Ashford! Fire magic, fifty uses per day. Rank S!",
+          "start_abs": 105.964,
+          "start_local": 17.226,
+          "end_local": 23.802
+        },
+        {
+          "id": "s5_04",
+          "file": "assets/audio/v2/s5_04.mp3",
+          "duration": 5.88,
+          "scene": "scene-5-ceremony",
+          "speaker": "SORA",
+          "caption": "One eye barely cracked halfway... and shut.",
+          "text": "Then it was my turn. I knelt on the cold stone. One eye barely cracked halfway... and shut.",
+          "start_abs": 112.89,
+          "start_local": 24.152,
+          "end_local": 30.032
+        },
+        {
+          "id": "s5_05",
+          "file": "assets/audio/v2/s5_05.mp3",
+          "duration": 6.408,
+          "scene": "scene-5-ceremony",
+          "speaker": "ARBITER",
+          "caption": "Sora of Oakhaven. Healing, eight uses per day. Rank F.",
+          "text": "Sora of Oakhaven. Healing, eight uses per day. Rank F.",
+          "start_abs": 119.12,
+          "start_local": 30.382,
+          "end_local": 36.79
+        }
+      ]
+    },
+    "scene-6-awake": {
+      "start": 126.178,
+      "duration": 26.824,
+      "end": 153.002,
+      "lines": [
+        {
+          "id": "s6_01",
+          "file": "assets/audio/v2/s6_01.mp3",
+          "duration": 9.792,
+          "scene": "scene-6-awake",
+          "speaker": "SORA",
+          "caption": "That night, I crept back inside the empty hall for my forgotten bag.",
+          "text": "Everyone laughed and walked out. That night, I crept back inside the empty hall because I'd forgotten my bag. Moonlight poured through the broken shadows.",
+          "start_abs": 126.528,
+          "start_local": 0.35,
+          "end_local": 10.142
+        },
+        {
+          "id": "s6_02",
+          "file": "assets/audio/v2/s6_02.mp3",
+          "duration": 8.592,
+          "scene": "scene-6-awake",
+          "speaker": "SORA",
+          "caption": "One by one, all six eyes snapped wide open\u2014staring straight at me.",
+          "text": "Suddenly, the air froze. The stone creaked. One by one... all six eyes snapped wide open\u2014and they were staring straight at me.",
+          "start_abs": 136.67,
+          "start_local": 10.492,
+          "end_local": 19.084
+        },
+        {
+          "id": "s6_03",
+          "file": "assets/audio/v2/s6_03.mp3",
+          "duration": 6.24,
+          "scene": "scene-6-awake",
+          "speaker": "SORA",
+          "caption": "Emerald light erupted beneath my boots. Something ancient had woken up.",
+          "text": "Emerald light erupted beneath my boots. For the first time in my life, I wasn't Rank F anymore.",
+          "start_abs": 145.612,
+          "start_local": 19.434,
+          "end_local": 25.674
+        }
+      ]
+    },
+    "scene-7-infirmary": {
+      "start": 153.002,
+      "duration": 31.244,
+      "end": 184.246,
+      "lines": [
+        {
+          "id": "s7_01",
+          "file": "assets/audio/v2/s7_01.mp3",
+          "duration": 9.744,
+          "scene": "scene-7-infirmary",
+          "speaker": "SORA",
+          "caption": "They banished me to the infirmary. Eight lines on the wall, then close the door.",
+          "text": "Rank F students don't fight. They banished me to the four-bed infirmary. Every day I healed burns and drew a line on the wall. Eight lines, close the door.",
+          "start_abs": 153.352,
+          "start_local": 0.35,
+          "end_local": 10.094
+        },
+        {
+          "id": "s7_02",
+          "file": "assets/audio/v2/s7_02.mp3",
+          "duration": 8.304,
+          "scene": "scene-7-infirmary",
+          "speaker": "YUNA",
+          "caption": "Please don't report me. My lightning burns my own arm every time I fight.",
+          "text": "Wait... please don't report me. Every time I summon my Rank-S lightning, it burns my own arm. If they find out, I'll lose everything.",
+          "start_abs": 163.446,
+          "start_local": 10.444,
+          "end_local": 18.748
+        },
+        {
+          "id": "s7_03",
+          "file": "assets/audio/v2/s7_03.mp3",
+          "duration": 11.496,
+          "scene": "scene-7-infirmary",
+          "speaker": "SORA",
+          "caption": "I healed her anyway. Twelve, thirty... then sixty people in one single day.",
+          "text": "I didn't ask questions. I healed her arm... even though I'd already drawn eight lines. Then twelve. Then thirty. After exams, sixty people in a single day.",
+          "start_abs": 172.1,
+          "start_local": 19.098,
+          "end_local": 30.594
+        }
+      ]
+    },
+    "scene-8-wrist": {
+      "start": 184.246,
+      "duration": 20.93,
+      "end": 205.176,
+      "lines": [
+        {
+          "id": "s8_01",
+          "file": "assets/audio/v2/s8_01.mp3",
+          "duration": 10.296,
+          "scene": "scene-8-wrist",
+          "speaker": "SORA",
+          "caption": "My wrist still showed eight. Yuna grabbed my sleeve and turned it sideways.",
+          "text": "When the room finally emptied, my wrist glowed bright green. Still showing the number eight. Yuna froze, grabbed my sleeve, and turned my hand sideways.",
+          "start_abs": 184.596,
+          "start_local": 0.35,
+          "end_local": 10.646
+        },
+        {
+          "id": "s8_02",
+          "file": "assets/audio/v2/s8_02.mp3",
+          "duration": 8.784,
+          "scene": "scene-8-wrist",
+          "speaker": "YUNA",
+          "caption": "That isn't an eight. It's infinity. Never go past eight in front of them.",
+          "text": "Wait a second... Sora. That isn't an eight. It's infinity. Never go past eight in front of them\u2014or they'll hunt you.",
+          "start_abs": 195.242,
+          "start_local": 10.996,
+          "end_local": 19.78
+        }
+      ]
+    },
+    "scene-9-ambush": {
+      "start": 205.176,
+      "duration": 20.18,
+      "end": 225.356,
+      "lines": [
+        {
+          "id": "s9_01",
+          "file": "assets/audio/v2/s9_01.mp3",
+          "duration": 7.296,
+          "scene": "scene-9-ambush",
+          "speaker": "SORA",
+          "caption": "The next morning, Cade ambushed Yuna before she could lift her guard!",
+          "text": "The next morning, Cade found out about Yuna's arm. He ambushed her in the colosseum yard before she could even lift her guard!",
+          "start_abs": 205.526,
+          "start_local": 0.35,
+          "end_local": 7.646
+        },
+        {
+          "id": "s9_02",
+          "file": "assets/audio/v2/s9_02.mp3",
+          "duration": 5.568,
+          "scene": "scene-9-ambush",
+          "speaker": "CADE",
+          "caption": "You can barely close your hand! Say goodbye to your spot!",
+          "text": "Rank S lightning? Please! You can barely close your hand! Say goodbye to your spot at the top!",
+          "start_abs": 213.172,
+          "start_local": 7.996,
+          "end_local": 13.564
+        },
+        {
+          "id": "s9_03",
+          "file": "assets/audio/v2/s9_03.mp3",
+          "duration": 5.616,
+          "scene": "scene-9-ambush",
+          "speaker": "SORA",
+          "caption": "Enough, Cade! You're fighting me now!",
+          "text": "Enough, Cade! By academy duel law, a teammate can step in. You're fighting me now!",
+          "start_abs": 219.09,
+          "start_local": 13.914,
+          "end_local": 19.53
+        }
+      ]
+    },
+    "scene-10-climax": {
+      "start": 225.356,
+      "duration": 32.702,
+      "end": 258.058,
+      "lines": [
+        {
+          "id": "s10_01",
+          "file": "assets/audio/v2/s10_01.mp3",
+          "duration": 6.648,
+          "scene": "scene-10-climax",
+          "speaker": "CADE",
+          "caption": "Eight heals?! I'll burn through every one! Ten! Twenty! Forty!",
+          "text": "Fine! Eight heals?! I'll burn through every single one before you blink! Take ten! Twenty! Forty!",
+          "start_abs": 225.706,
+          "start_local": 0.35,
+          "end_local": 6.998
+        },
+        {
+          "id": "s10_02",
+          "file": "assets/audio/v2/s10_02.mp3",
+          "duration": 9.672,
+          "scene": "scene-10-climax",
+          "speaker": "SORA",
+          "caption": "Every burn vanished the instant it touched my skin.",
+          "text": "Fireball after fireball crashed across the stone. The arena shook, smoke swallowed the stands\u2014but every burn vanished the instant it touched my skin.",
+          "start_abs": 232.704,
+          "start_local": 7.348,
+          "end_local": 17.02
+        },
+        {
+          "id": "s10_03",
+          "file": "assets/audio/v2/s10_03.mp3",
+          "duration": 4.632,
+          "scene": "scene-10-climax",
+          "speaker": "CADE",
+          "caption": "Impossible! Take my fiftieth\u2014INFERNO PILLAR!",
+          "text": "Impossible! That was forty-nine! Take my fiftieth\u2014INFERNO PILLAR!",
+          "start_abs": 242.726,
+          "start_local": 17.37,
+          "end_local": 22.002
+        },
+        {
+          "id": "s10_04",
+          "file": "assets/audio/v2/s10_04.mp3",
+          "duration": 7.8,
+          "scene": "scene-10-climax",
+          "speaker": "SORA",
+          "caption": "Fifty fireballs. Zero scratches. My healing has NO LIMIT.",
+          "text": "Fifty fireballs. Zero scratches. You brought fire from a palace, Cade... but I brought a limit that doesn't exist.",
+          "start_abs": 247.708,
+          "start_local": 22.352,
+          "end_local": 30.152
+        }
+      ]
+    }
+  },
+  "lines": [
+    {
+      "id": "s1_01",
+      "file": "assets/audio/v2/s1_01.mp3",
+      "duration": 13.296,
+      "scene": "scene-1-hook",
+      "speaker": "SORA",
+      "caption": "He threw the ninth fireball... and I healed that, too.",
+      "text": "My healing ability was ranked the worst in the entire academy. Cade throws Rank-S fire fifty times a day. Nobody lasts past three. I was only supposed to heal eight times. He threw the ninth... and I healed that, too.",
+      "start_abs": 0.35,
+      "start_local": 0.35,
+      "end_local": 13.646
+    },
+    {
+      "id": "s2_01",
+      "file": "assets/audio/v2/s2_01.mp3",
+      "duration": 11.76,
+      "scene": "scene-2-village",
+      "speaker": "SORA",
+      "caption": "Oakhaven wasn't on any royal map. Just dirt roads, wooden cottages, and sunrise labor.",
+      "text": "To understand how I broke the limit, you have to know where I was born. Oakhaven wasn't on any royal map. Just dirt roads, wooden cottages, and families working from sunrise until dark.",
+      "start_abs": 15.146,
+      "start_local": 0.35,
+      "end_local": 12.11
+    },
+    {
+      "id": "s2_02",
+      "file": "assets/audio/v2/s2_02.mp3",
+      "duration": 14.328,
+      "scene": "scene-2-village",
+      "speaker": "SORA",
+      "caption": "We didn't have golden armor. We learned you never stop healing just because you're tired.",
+      "text": "We didn't have golden armor or famous bloodlines. When someone scraped a knee or caught a fever, we shared herbs, stitched bandages, and kept walking. That's where I learned what healing really means\u2014you never stop just because you're tired.",
+      "start_abs": 27.256,
+      "start_local": 12.46,
+      "end_local": 26.788
+    },
+    {
+      "id": "s3_01",
+      "file": "assets/audio/v2/s3_01.mp3",
+      "duration": 10.584,
+      "scene": "scene-3-palace",
+      "speaker": "SORA",
+      "caption": "Half a kingdom away, Cade was born inside the Ashford Golden Palace.",
+      "text": "Half a kingdom away, Cade was born inside the Ashford Golden Palace. Marble towers, velvet stairs, and a family line famous for roaring crimson flames.",
+      "start_abs": 42.584,
+      "start_local": 0.35,
+      "end_local": 10.934
+    },
+    {
+      "id": "s3_02",
+      "file": "assets/audio/v2/s3_02.mp3",
+      "duration": 7.488,
+      "scene": "scene-3-palace",
+      "speaker": "CADE",
+      "caption": "Weakness is a choice. Everyone will kneel before the Ashford name.",
+      "text": "Weakness is a choice. Fire burns everything unworthy\u2014and at the Royal Academy, everyone will kneel before the Ashford name.",
+      "start_abs": 53.518,
+      "start_local": 11.284,
+      "end_local": 18.772
+    },
+    {
+      "id": "s3_03",
+      "file": "assets/audio/v2/s3_03.mp3",
+      "duration": 5.232,
+      "scene": "scene-3-palace",
+      "speaker": "SORA",
+      "caption": "One grew up mending wounds in the mud. The other burned the sky for applause.",
+      "text": "One of us grew up mending wounds in the mud. The other grew up burning the sky for applause.",
+      "start_abs": 61.356,
+      "start_local": 19.122,
+      "end_local": 24.354
+    },
+    {
+      "id": "s4_01",
+      "file": "assets/audio/v2/s4_01.mp3",
+      "duration": 9.6,
+      "scene": "scene-4-gate",
+      "speaker": "SORA",
+      "caption": "Rich nobles arrived in golden carriages. I arrived with one faded bag.",
+      "text": "At fifteen, the kingdom sent us both across the academy bridge. Rich nobles arrived in golden carriages. I arrived with one faded bag.",
+      "start_abs": 67.588,
+      "start_local": 0.35,
+      "end_local": 9.95
+    },
+    {
+      "id": "s4_02",
+      "file": "assets/audio/v2/s4_02.mp3",
+      "duration": 6.096,
+      "scene": "scene-4-gate",
+      "speaker": "CADE",
+      "caption": "Out of my way, village rat. This academy isn't for peasants.",
+      "text": "Out of my way, village rat. The academy doesn't waste classrooms on people who look like they belong in a garden.",
+      "start_abs": 77.538,
+      "start_local": 10.3,
+      "end_local": 16.396
+    },
+    {
+      "id": "s4_03",
+      "file": "assets/audio/v2/s4_03.mp3",
+      "duration": 4.104,
+      "scene": "scene-4-gate",
+      "speaker": "SORA",
+      "caption": "I didn't argue. I just kept walking straight toward the Great Hall.",
+      "text": "I didn't argue. I just kept walking straight toward the Great Hall.",
+      "start_abs": 83.984,
+      "start_local": 16.746,
+      "end_local": 20.85
+    },
+    {
+      "id": "s5_01",
+      "file": "assets/audio/v2/s5_01.mp3",
+      "duration": 8.376,
+      "scene": "scene-5-ceremony",
+      "speaker": "ARBITER",
+      "caption": "One eye is Rank F. Six eyes... Rank S.",
+      "text": "Step forward and kneel before the Six-Eyed Guardian. One eye is Rank F. Six eyes... Rank S.",
+      "start_abs": 89.088,
+      "start_local": 0.35,
+      "end_local": 8.726
+    },
+    {
+      "id": "s5_02",
+      "file": "assets/audio/v2/s5_02.mp3",
+      "duration": 7.8,
+      "scene": "scene-5-ceremony",
+      "speaker": "SORA",
+      "caption": "The moment Cade knelt, all six eyes exploded in orange flame.",
+      "text": "Cade stepped onto the red carpet like he already owned it. The moment he knelt, all six eyes exploded in orange flame.",
+      "start_abs": 97.814,
+      "start_local": 9.076,
+      "end_local": 16.876
+    },
+    {
+      "id": "s5_03",
+      "file": "assets/audio/v2/s5_03.mp3",
+      "duration": 6.576,
+      "scene": "scene-5-ceremony",
+      "speaker": "ARBITER",
+      "caption": "Cade Ashford! Fire magic, fifty uses per day. Rank S!",
+      "text": "Cade Ashford! Fire magic, fifty uses per day. Rank S!",
+      "start_abs": 105.964,
+      "start_local": 17.226,
+      "end_local": 23.802
+    },
+    {
+      "id": "s5_04",
+      "file": "assets/audio/v2/s5_04.mp3",
+      "duration": 5.88,
+      "scene": "scene-5-ceremony",
+      "speaker": "SORA",
+      "caption": "One eye barely cracked halfway... and shut.",
+      "text": "Then it was my turn. I knelt on the cold stone. One eye barely cracked halfway... and shut.",
+      "start_abs": 112.89,
+      "start_local": 24.152,
+      "end_local": 30.032
+    },
+    {
+      "id": "s5_05",
+      "file": "assets/audio/v2/s5_05.mp3",
+      "duration": 6.408,
+      "scene": "scene-5-ceremony",
+      "speaker": "ARBITER",
+      "caption": "Sora of Oakhaven. Healing, eight uses per day. Rank F.",
+      "text": "Sora of Oakhaven. Healing, eight uses per day. Rank F.",
+      "start_abs": 119.12,
+      "start_local": 30.382,
+      "end_local": 36.79
+    },
+    {
+      "id": "s6_01",
+      "file": "assets/audio/v2/s6_01.mp3",
+      "duration": 9.792,
+      "scene": "scene-6-awake",
+      "speaker": "SORA",
+      "caption": "That night, I crept back inside the empty hall for my forgotten bag.",
+      "text": "Everyone laughed and walked out. That night, I crept back inside the empty hall because I'd forgotten my bag. Moonlight poured through the broken shadows.",
+      "start_abs": 126.528,
+      "start_local": 0.35,
+      "end_local": 10.142
+    },
+    {
+      "id": "s6_02",
+      "file": "assets/audio/v2/s6_02.mp3",
+      "duration": 8.592,
+      "scene": "scene-6-awake",
+      "speaker": "SORA",
+      "caption": "One by one, all six eyes snapped wide open\u2014staring straight at me.",
+      "text": "Suddenly, the air froze. The stone creaked. One by one... all six eyes snapped wide open\u2014and they were staring straight at me.",
+      "start_abs": 136.67,
+      "start_local": 10.492,
+      "end_local": 19.084
+    },
+    {
+      "id": "s6_03",
+      "file": "assets/audio/v2/s6_03.mp3",
+      "duration": 6.24,
+      "scene": "scene-6-awake",
+      "speaker": "SORA",
+      "caption": "Emerald light erupted beneath my boots. Something ancient had woken up.",
+      "text": "Emerald light erupted beneath my boots. For the first time in my life, I wasn't Rank F anymore.",
+      "start_abs": 145.612,
+      "start_local": 19.434,
+      "end_local": 25.674
+    },
+    {
+      "id": "s7_01",
+      "file": "assets/audio/v2/s7_01.mp3",
+      "duration": 9.744,
+      "scene": "scene-7-infirmary",
+      "speaker": "SORA",
+      "caption": "They banished me to the infirmary. Eight lines on the wall, then close the door.",
+      "text": "Rank F students don't fight. They banished me to the four-bed infirmary. Every day I healed burns and drew a line on the wall. Eight lines, close the door.",
+      "start_abs": 153.352,
+      "start_local": 0.35,
+      "end_local": 10.094
+    },
+    {
+      "id": "s7_02",
+      "file": "assets/audio/v2/s7_02.mp3",
+      "duration": 8.304,
+      "scene": "scene-7-infirmary",
+      "speaker": "YUNA",
+      "caption": "Please don't report me. My lightning burns my own arm every time I fight.",
+      "text": "Wait... please don't report me. Every time I summon my Rank-S lightning, it burns my own arm. If they find out, I'll lose everything.",
+      "start_abs": 163.446,
+      "start_local": 10.444,
+      "end_local": 18.748
+    },
+    {
+      "id": "s7_03",
+      "file": "assets/audio/v2/s7_03.mp3",
+      "duration": 11.496,
+      "scene": "scene-7-infirmary",
+      "speaker": "SORA",
+      "caption": "I healed her anyway. Twelve, thirty... then sixty people in one single day.",
+      "text": "I didn't ask questions. I healed her arm... even though I'd already drawn eight lines. Then twelve. Then thirty. After exams, sixty people in a single day.",
+      "start_abs": 172.1,
+      "start_local": 19.098,
+      "end_local": 30.594
+    },
+    {
+      "id": "s8_01",
+      "file": "assets/audio/v2/s8_01.mp3",
+      "duration": 10.296,
+      "scene": "scene-8-wrist",
+      "speaker": "SORA",
+      "caption": "My wrist still showed eight. Yuna grabbed my sleeve and turned it sideways.",
+      "text": "When the room finally emptied, my wrist glowed bright green. Still showing the number eight. Yuna froze, grabbed my sleeve, and turned my hand sideways.",
+      "start_abs": 184.596,
+      "start_local": 0.35,
+      "end_local": 10.646
+    },
+    {
+      "id": "s8_02",
+      "file": "assets/audio/v2/s8_02.mp3",
+      "duration": 8.784,
+      "scene": "scene-8-wrist",
+      "speaker": "YUNA",
+      "caption": "That isn't an eight. It's infinity. Never go past eight in front of them.",
+      "text": "Wait a second... Sora. That isn't an eight. It's infinity. Never go past eight in front of them\u2014or they'll hunt you.",
+      "start_abs": 195.242,
+      "start_local": 10.996,
+      "end_local": 19.78
+    },
+    {
+      "id": "s9_01",
+      "file": "assets/audio/v2/s9_01.mp3",
+      "duration": 7.296,
+      "scene": "scene-9-ambush",
+      "speaker": "SORA",
+      "caption": "The next morning, Cade ambushed Yuna before she could lift her guard!",
+      "text": "The next morning, Cade found out about Yuna's arm. He ambushed her in the colosseum yard before she could even lift her guard!",
+      "start_abs": 205.526,
+      "start_local": 0.35,
+      "end_local": 7.646
+    },
+    {
+      "id": "s9_02",
+      "file": "assets/audio/v2/s9_02.mp3",
+      "duration": 5.568,
+      "scene": "scene-9-ambush",
+      "speaker": "CADE",
+      "caption": "You can barely close your hand! Say goodbye to your spot!",
+      "text": "Rank S lightning? Please! You can barely close your hand! Say goodbye to your spot at the top!",
+      "start_abs": 213.172,
+      "start_local": 7.996,
+      "end_local": 13.564
+    },
+    {
+      "id": "s9_03",
+      "file": "assets/audio/v2/s9_03.mp3",
+      "duration": 5.616,
+      "scene": "scene-9-ambush",
+      "speaker": "SORA",
+      "caption": "Enough, Cade! You're fighting me now!",
+      "text": "Enough, Cade! By academy duel law, a teammate can step in. You're fighting me now!",
+      "start_abs": 219.09,
+      "start_local": 13.914,
+      "end_local": 19.53
+    },
+    {
+      "id": "s10_01",
+      "file": "assets/audio/v2/s10_01.mp3",
+      "duration": 6.648,
+      "scene": "scene-10-climax",
+      "speaker": "CADE",
+      "caption": "Eight heals?! I'll burn through every one! Ten! Twenty! Forty!",
+      "text": "Fine! Eight heals?! I'll burn through every single one before you blink! Take ten! Twenty! Forty!",
+      "start_abs": 225.706,
+      "start_local": 0.35,
+      "end_local": 6.998
+    },
+    {
+      "id": "s10_02",
+      "file": "assets/audio/v2/s10_02.mp3",
+      "duration": 9.672,
+      "scene": "scene-10-climax",
+      "speaker": "SORA",
+      "caption": "Every burn vanished the instant it touched my skin.",
+      "text": "Fireball after fireball crashed across the stone. The arena shook, smoke swallowed the stands\u2014but every burn vanished the instant it touched my skin.",
+      "start_abs": 232.704,
+      "start_local": 7.348,
+      "end_local": 17.02
+    },
+    {
+      "id": "s10_03",
+      "file": "assets/audio/v2/s10_03.mp3",
+      "duration": 4.632,
+      "scene": "scene-10-climax",
+      "speaker": "CADE",
+      "caption": "Impossible! Take my fiftieth\u2014INFERNO PILLAR!",
+      "text": "Impossible! That was forty-nine! Take my fiftieth\u2014INFERNO PILLAR!",
+      "start_abs": 242.726,
+      "start_local": 17.37,
+      "end_local": 22.002
+    },
+    {
+      "id": "s10_04",
+      "file": "assets/audio/v2/s10_04.mp3",
+      "duration": 7.8,
+      "scene": "scene-10-climax",
+      "speaker": "SORA",
+      "caption": "Fifty fireballs. Zero scratches. My healing has NO LIMIT.",
+      "text": "Fifty fireballs. Zero scratches. You brought fire from a palace, Cade... but I brought a limit that doesn't exist.",
+      "start_abs": 247.708,
+      "start_local": 22.352,
+      "end_local": 30.152
+    }
+  ],
+  "total": 258.058
+}

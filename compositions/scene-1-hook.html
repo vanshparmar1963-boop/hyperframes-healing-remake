@@ -1,0 +1,170 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #050814; font-family: 'Inter', system-ui, sans-serif; }
+    #s1-cam { position: absolute; inset: 0; width: 1280px; height: 720px; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s1-actors, #s1-vfx { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    #s1-flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; }
+    .hud-row { position: absolute; top: 26px; left: 56px; right: 56px; display: flex; justify-content: space-between; }
+    .pill { padding: 8px 20px; border-radius: 999px; font-size: 20px; font-weight: 900; color: #fff; background: rgba(7,11,22,0.86); letter-spacing: 0.04em; }
+    .pill-c { border: 2.5px solid #ff4d2e; box-shadow: 0 0 18px rgba(255,77,46,0.5); }
+    .pill-s { border: 2.5px solid #22f59a; box-shadow: 0 0 18px rgba(34,245,154,0.5); }
+    #s1-title { position: absolute; left: 0; right: 0; top: 86px; text-align: center; opacity: 0; pointer-events: none; }
+    #s1-title .sub { display: inline-block; padding: 6px 20px; border-radius: 999px; background: rgba(34,245,154,0.2); border: 2px solid #22f59a; color: #22f59a; font-size: 21px; font-weight: 900; letter-spacing: 0.14em; }
+    #s1-title .big { font-size: 62px; font-weight: 950; color: #facc15; text-shadow: 0 6px 0 #7c2d12, 0 0 36px rgba(250,204,21,0.75); letter-spacing: 0.04em; margin-top: 6px; }
+    .cap-wrap { position: absolute; left: 100px; right: 100px; bottom: 32px; text-align: center; pointer-events: none; }
+    .cap-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 14px; background: rgba(5,9,18,0.88); border: 2px solid rgba(255,255,255,0.16); color: #fff; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .spk { padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 900; letter-spacing: 0.06em; }
+  </style>
+  <div id="root" data-composition-id="scene-1-hook" data-start="0" data-duration="14.796" data-width="1280" data-height="720">
+    <div id="s1-cam">
+      <img id="s1-bg" class="bg-img" src="assets/images/arena.jpg" alt="Colosseum Arena" />
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 48%, transparent 32%, rgba(4,7,16,0.72) 100%);"></div>
+      <div id="s1-actors"></div>
+      <canvas id="s1-vfx" width="1280" height="720"></canvas>
+    </div>
+    <div id="s1-flash"></div>
+    <div class="hud-row">
+      <div class="pill pill-c">CADE · RANK S FIRE</div>
+      <div class="pill pill-s">SORA · RANK F HEAL</div>
+    </div>
+    <div id="s1-title">
+      <div class="sub">RANK F → ∞</div>
+      <div class="big">NO LIMIT</div>
+    </div>
+    <div class="cap-wrap">
+      <div id="s1-cap" class="cap-pill"><span id="s1-spk" class="spk">SORA</span><span id="s1-txt"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var E = window.HFEngine;
+      var actors = document.getElementById("s1-actors");
+      var cade = E.createActor(actors, "s1-cade", "cade", 320, { cape: true });
+      var sora = E.createActor(actors, "s1-sora", "sora", 315, { cape: false });
+      var ghost = E.createActor(actors, "s1-ghost", "sora_awake", 315, { cape: false });
+
+      var cam = document.getElementById("s1-cam");
+      var bg = document.getElementById("s1-bg");
+      var flash = document.getElementById("s1-flash");
+      var title = document.getElementById("s1-title");
+      var ctx = document.getElementById("s1-vfx").getContext("2d");
+      var capBox = document.getElementById("s1-cap");
+      var capSpk = document.getElementById("s1-spk");
+      var capTxt = document.getElementById("s1-txt");
+
+      var cues = [
+        [0.35, 3.6, "SORA", "My healing ability was ranked the worst in the entire academy."],
+        [3.7, 7.6, "SORA", "Cade throws Rank-S fire 50 times a day. Nobody lasts past three."],
+        [7.7, 13.8, "SORA", "He threw the ninth fireball... and I healed that, too."]
+      ];
+
+      var tl = gsap.timeline({ paused: true });
+      var state = { t: 0 };
+      tl.to(state, {
+        t: 14.796, duration: 14.796, ease: "none",
+        onUpdate: function () {
+          var t = state.t;
+          E.updateCaption(capBox, capSpk, capTxt, t, cues);
+
+          // Camera zoom + shake
+          var zoom = 1.0 + (t / 14.8) * 0.08;
+          bg.style.transform = "scale(" + zoom.toFixed(3) + ")";
+          var shake = 0;
+          if (t >= 4.4 && t < 5.0) shake = (1 - (t - 4.4) / 0.6) * 8;
+          if (t >= 8.6 && t < 9.5) shake = (1 - (t - 8.6) / 0.9) * 16;
+          cam.style.transform = shake > 0.2
+            ? "translate(" + (Math.sin(t * 85) * shake).toFixed(1) + "px," + (Math.cos(t * 70) * shake).toFixed(1) + "px)"
+            : "translate(0px,0px)";
+
+          // White impact hit-stop flash
+          if (t >= 8.62 && t <= 8.85) {
+            flash.style.opacity = (0.75 * (1 - (t - 8.62) / 0.23)).toFixed(2);
+          } else {
+            flash.style.opacity = "0";
+          }
+
+          // Title slam at t=11.0
+          if (t >= 10.9) {
+            var tp = E.easeOut((t - 10.9) / 0.55);
+            title.style.opacity = E.clamp((t - 10.9) / 0.25, 0, 1).toFixed(2);
+            title.style.transform = "scale(" + E.lerp(1.45, 1.0, tp).toFixed(3) + ")";
+          } else {
+            title.style.opacity = "0";
+          }
+
+          // Cade runs in, casts fireball #1 (t=3.6), then huge #9 fireball (t=7.7)
+          var cx = t < 1.0 ? E.lerp(40, 270, E.easeOut(t)) : 270;
+          var cWalk = t < 1.0 ? 1 : 0;
+          var cRot = (t >= 3.3 && t < 3.8) ? -8 : (t >= 3.8 && t < 4.2) ? 14 : (t >= 7.2 && t < 7.8) ? -12 : (t >= 7.8 && t < 8.4) ? 16 : 0;
+          var cAura = (t >= 3.1 && t < 4.3) || (t >= 7.0 && t < 8.6) ? 0.95 : 0.35;
+          cade.update({ x: cx, y: 585, facing: 1, walk: cWalk, rot: cRot, aura: cAura, t: t, talk: t >= 7.1 && t <= 7.8, seed: 1 });
+
+          // Sora leaps/dodges #1, gets hit by #9, heals with emerald dome!
+          var sx = t < 1.0 ? E.lerp(1240, 990, E.easeOut(t)) : 990;
+          var sJump = 0, sWalk = t < 1.0 ? 1 : 0, sFlash = 0, sRot = 0, sAura = 0.25;
+          if (t >= 4.05 && t <= 4.75) {
+            sJump = Math.sin(((t - 4.05) / 0.7) * Math.PI) * 145;
+            sRot = -10;
+          }
+          if (t >= 8.58 && t <= 9.25) {
+            var kp = (t - 8.58) / 0.67;
+            sx = 990 + Math.sin(kp * Math.PI) * 58;
+            sFlash = Math.max(0, 1 - kp * 2);
+            sRot = Math.sin(kp * Math.PI) * 14;
+          }
+          if (t >= 9.6) {
+            sAura = 1.0;
+            sora.setVariant("sora_awake");
+          } else {
+            sora.setVariant("sora");
+          }
+          sora.update({ x: sx, y: 585, jump: sJump, facing: -1, walk: sWalk, rot: sRot, flash: sFlash, aura: sAura, t: t, talk: t >= 0.4 && t <= 13.5, seed: 2 });
+          // Afterimage trail during leap
+          if (t >= 4.15 && t <= 4.65) {
+            ghost.update({ x: sx + 38, y: 585, jump: sJump * 0.8, facing: -1, opacity: 0.35, aura: 0.5, t: t, seed: 2 });
+          } else {
+            ghost.update({ x: -500, y: 0, opacity: 0, t: t });
+          }
+
+          ctx.clearRect(0, 0, 1280, 720);
+          E.drawAmbient(ctx, 1280, 720, t, 28, "#fb923c", -45, -30, 3.2, 11);
+
+          // Fireball #1 (t=3.75..4.45)
+          if (t >= 3.75 && t <= 4.45) {
+            var p1 = (t - 3.75) / 0.7;
+            E.drawFireball(ctx, E.lerp(350, 1150, p1), 460, 28, t, 1);
+          }
+          if (t >= 4.4 && t <= 5.1) {
+            E.drawExplosion(ctx, 1130, 470, (t - 4.4) / 0.7, 130, "rgba(255,115,29,ALPHA)", "rgba(220,38,38,ALPHA)", 101);
+          }
+          // Speed lines during huge 9th fireball!
+          if (t >= 7.8 && t <= 8.75) {
+            E.drawSpeedLines(ctx, 1280, 720, 0.52, Math.floor(t * 24), "#fde047");
+          }
+          // Huge 9th fireball (t=7.85..8.62)
+          if (t >= 7.85 && t <= 8.62) {
+            var p9 = (t - 7.85) / 0.77;
+            E.drawFireball(ctx, E.lerp(340, 960, p9), 440, 50, t, 1);
+          }
+          // Huge explosion at t=8.62..9.65
+          if (t >= 8.62 && t <= 9.65) {
+            E.drawExplosion(ctx, 975, 445, (t - 8.62) / 1.03, 250, "rgba(255,110,25,ALPHA)", "rgba(185,28,28,ALPHA)", 202);
+          }
+          // Healing Rune Circle + Emerald Dome at t=9.7..14.7
+          if (t >= 9.6) {
+            var ha = E.clamp((t - 9.6) / 0.6, 0, 1);
+            E.drawRuneCircle(ctx, sx, 592, 135, 36, t * 1.4, ha * 0.9, "#22f59a");
+          }
+          if (t >= 9.75 && t <= 12.8) {
+            E.drawHealDome(ctx, sx, 455, (t - 9.75) / 3.05, 225, t);
+          }
+        }
+      }, 0);
+
+      window.__timelines["scene-1-hook"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

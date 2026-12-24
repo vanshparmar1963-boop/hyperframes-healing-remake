@@ -1,0 +1,119 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #14100a; font-family: 'Inter', system-ui, sans-serif; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s5-eyes { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    #s5-actors, #s5-vfx { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    .stamp { position: absolute; left: 50%; top: 240px; transform: translateX(-50%); padding: 12px 34px; border-radius: 14px; font-size: 46px; font-weight: 950; letter-spacing: 0.1em; opacity: 0; pointer-events: none; }
+    #s5-ranks { background: rgba(234,88,12,0.92); border: 4px solid #fde047; color: #fff; box-shadow: 0 0 42px rgba(249,115,22,0.85); }
+    #s5-rankf { background: rgba(185,28,28,0.92); border: 4px solid #fca5a5; color: #fff; box-shadow: 0 0 42px rgba(220,38,38,0.85); }
+    .cap-wrap { position: absolute; left: 100px; right: 100px; bottom: 32px; text-align: center; pointer-events: none; }
+    .cap-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 14px; background: rgba(6,9,18,0.88); border: 2px solid rgba(250,204,21,0.3); color: #fff; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .spk { padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="scene-5-ceremony" data-start="88.738" data-duration="37.44" data-width="1280" data-height="720">
+    <img id="s5-bg" class="bg-img" src="assets/images/bg_hall_day.jpg" alt="Awakening Hall Day" />
+    <!-- Exact calibrated 6 eyes mapped from zoom_bg_hall_day.jpg (1280x720) -->
+    <svg id="s5-eyes" viewBox="0 0 1280 720">
+      <ellipse id="d-e1" cx="619" cy="138" rx="10" ry="5" fill="#111" opacity="0"/>
+      <ellipse id="d-e2" cx="663" cy="138" rx="10" ry="5" fill="#111" opacity="0"/>
+      <ellipse id="d-e3" cx="618" cy="151" rx="10" ry="5" fill="#111" opacity="0"/>
+      <ellipse id="d-e4" cx="664" cy="151" rx="10" ry="5" fill="#111" opacity="0"/>
+      <ellipse id="d-e5" cx="619" cy="164" rx="10" ry="5" fill="#111" opacity="0"/>
+      <ellipse id="d-e6" cx="663" cy="164" rx="10" ry="5" fill="#111" opacity="0"/>
+    </svg>
+    <div id="s5-actors"></div>
+    <canvas id="s5-vfx" width="1280" height="720"></canvas>
+    <div id="s5-ranks" class="stamp">RANK S · FIRE (50/DAY)</div>
+    <div id="s5-rankf" class="stamp">RANK F · HEAL (8/DAY)</div>
+    <div class="cap-wrap">
+      <div id="s5-cap" class="cap-pill"><span id="s5-spk" class="spk">ARBITER</span><span id="s5-txt"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var E = window.HFEngine;
+      var actors = document.getElementById("s5-actors");
+      var arbiter = E.createArbiter(actors, "s5-arb", 295);
+      var cade = E.createActor(actors, "s5-cade", "cade", 275, { cape: true });
+      var sora = E.createActor(actors, "s5-sora", "sora", 270, { cape: false });
+      var eyeIds = ["d-e1","d-e2","d-e3","d-e4","d-e5","d-e6"];
+      var stampS = document.getElementById("s5-ranks");
+      var stampF = document.getElementById("s5-rankf");
+      var ctx = document.getElementById("s5-vfx").getContext("2d");
+      var capBox = document.getElementById("s5-cap");
+      var capSpk = document.getElementById("s5-spk");
+      var capTxt = document.getElementById("s5-txt");
+
+      var cues = [
+        [0.35, 8.73, "ARBITER", "Step forward and kneel. One eye is Rank F. Six eyes... Rank S."],
+        [9.08, 16.88, "SORA", "The moment Cade knelt, all six eyes exploded in orange flame."],
+        [17.23, 23.80, "ARBITER", "Cade Ashford! Fire magic, 50 uses per day. Rank S!"],
+        [24.15, 30.03, "SORA", "Then I knelt on the cold stone. One eye barely cracked... and shut."],
+        [30.38, 36.79, "ARBITER", "Sora of Oakhaven. Healing, 8 uses per day. Rank F."]
+      ];
+
+      var tl = gsap.timeline({ paused: true });
+      var state = { t: 0 };
+      tl.to(state, {
+        t: 37.44, duration: 37.44, ease: "none",
+        onUpdate: function () {
+          var t = state.t;
+          E.updateCaption(capBox, capSpk, capTxt, t, cues);
+          arbiter.update({ x: 955, y: 580, t: t, opacity: 1 });
+
+          // Cade walks in on carpet, kneels (11..23s), exits
+          var cOp = t < 8.5 ? 0 : t < 9.2 ? (t - 8.5) / 0.7 : t > 23.3 ? E.clamp(1 - (t - 23.3) / 0.6, 0, 1) : 1;
+          var cx = t < 11.4 ? E.lerp(240, 640, E.clamp((t - 8.8) / 2.6, 0, 1)) : 640;
+          var cWalk = (t >= 8.8 && t < 11.4) ? 0.9 : 0;
+          var cKneel = t < 11.4 ? 0 : E.clamp((t - 11.4) / 0.55, 0, 1);
+          var cAura = (t >= 12.2 && t <= 23.5) ? 0.95 : 0.2;
+          cade.update({ x: cx, y: 560, facing: 1, walk: cWalk, kneel: cKneel, aura: cAura, opacity: cOp, t: t, seed: 2 });
+
+          // Sora enters after Cade leaves, kneels (26..36.5s)
+          var sOp = t < 23.6 ? 0 : t < 24.3 ? (t - 23.6) / 0.7 : 1;
+          var sx = t < 26.2 ? E.lerp(240, 640, E.clamp((t - 24.0) / 2.2, 0, 1)) : 640;
+          var sWalk = (t >= 24.0 && t < 26.2) ? 0.85 : 0;
+          var sKneel = t < 26.2 ? 0 : E.clamp((t - 26.2) / 0.55, 0, 1);
+          sora.update({ x: sx, y: 560, facing: 1, walk: sWalk, kneel: sKneel, talk: (t >= 24.2 && t <= 29.9), opacity: sOp, t: t, seed: 6 });
+
+          // Statue 6 Eyes: blaze fiery orange for Cade (12.5..23.5), dim flicker 1 eye for Sora (27.3..28.8)
+          for (var i = 0; i < 6; i++) {
+            var el = document.getElementById(eyeIds[i]);
+            if (t >= 12.4 + i * 0.16 && t <= 23.6) {
+              el.setAttribute("fill", "#ff7a18");
+              el.setAttribute("opacity", (0.85 + Math.sin(t * 14 + i) * 0.15).toFixed(2));
+            } else if (i === 0 && t >= 27.3 && t <= 28.9) {
+              var ep = Math.sin(((t - 27.3) / 1.6) * Math.PI);
+              el.setAttribute("fill", "#38bdf8");
+              el.setAttribute("opacity", (ep * 0.65).toFixed(2));
+            } else {
+              el.setAttribute("opacity", "0");
+            }
+          }
+
+          // Rank stamps
+          stampS.style.opacity = (t >= 17.5 && t <= 23.4) ? E.clamp(Math.min((t - 17.5) / 0.25, (23.4 - t) / 0.35), 0, 1).toFixed(2) : "0";
+          stampF.style.opacity = (t >= 30.8 && t <= 36.8) ? E.clamp(Math.min((t - 30.8) / 0.25, (36.8 - t) / 0.35), 0, 1).toFixed(2) : "0";
+
+          ctx.clearRect(0, 0, 1280, 720);
+          E.drawAmbient(ctx, 1280, 720, t, 28, "#fde68a", 10, 18, 2.8, 12);
+
+          // Flame pillar eruption on Cade Rank S!
+          if (t >= 12.4 && t <= 16.5) {
+            E.drawFirePillar(ctx, 640, 565, 190, 500, (t - 12.4) / 4.1, t);
+            E.drawRuneCircle(ctx, 640, 565, 155, 38, t * 1.4, 0.85, "#ff6b4a");
+          }
+          // Tiny fizzled blue spark for Sora
+          if (t >= 27.3 && t <= 28.9) {
+            E.drawRuneCircle(ctx, 640, 565, 80, 20, t * 0.6, 0.35 * Math.sin(((t - 27.3) / 1.6) * Math.PI), "#38bdf8");
+          }
+        }
+      }, 0);
+
+      window.__timelines["scene-5-ceremony"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

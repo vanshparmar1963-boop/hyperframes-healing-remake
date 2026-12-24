@@ -1,0 +1,194 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #050712; font-family: 'Inter', system-ui, sans-serif; }
+    #s10-cam { position: absolute; inset: 0; width: 1280px; height: 720px; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.76) contrast(1.18) saturate(1.15) hue-rotate(-18deg); }
+    #s10-actors, #s10-vfx { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    #s10-flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; }
+    #s10-hud { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); padding: 10px 30px; border-radius: 999px; background: rgba(10,12,24,0.88); border: 2.5px solid #ff4d2e; color: #fff; font-size: 24px; font-weight: 950; letter-spacing: 0.08em; }
+    #s10-title { position: absolute; left: 0; right: 0; top: 96px; text-align: center; opacity: 0; pointer-events: none; }
+    #s10-title .sub { display: inline-block; padding: 6px 22px; border-radius: 999px; background: rgba(34,245,154,0.2); border: 2.5px solid #22f59a; color: #22f59a; font-size: 24px; font-weight: 900; letter-spacing: 0.14em; }
+    #s10-title .big { font-size: 74px; font-weight: 950; color: #facc15; text-shadow: 0 7px 0 #7c2d12, 0 0 46px rgba(250,204,21,0.85); margin-top: 6px; letter-spacing: 0.04em; }
+    .cap-wrap { position: absolute; left: 100px; right: 100px; bottom: 32px; text-align: center; pointer-events: none; }
+    .cap-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 14px; background: rgba(5,9,18,0.88); border: 2px solid rgba(34,245,154,0.38); color: #fff; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .spk { padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="scene-10-climax" data-start="225.356" data-duration="32.702" data-width="1280" data-height="720">
+    <div id="s10-cam">
+      <img id="s10-bg" class="bg-img" src="assets/images/arena.jpg" alt="Climax Storm Arena" />
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%, rgba(255,80,20,0.12) 0%, rgba(4,6,18,0.72) 100%);"></div>
+      <div id="s10-actors"></div>
+      <canvas id="s10-vfx" width="1280" height="720"></canvas>
+    </div>
+    <div id="s10-flash"></div>
+    <div id="s10-hud">FIREBALLS: <span id="s10-fcount" style="color:#facc15;">1</span> / 50</div>
+    <div id="s10-title">
+      <div class="sub">RANK F → ∞</div>
+      <div class="big">NO LIMIT</div>
+    </div>
+    <div class="cap-wrap">
+      <div id="s10-cap" class="cap-pill"><span id="s10-spk" class="spk">CADE</span><span id="s10-txt"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var E = window.HFEngine;
+      var actors = document.getElementById("s10-actors");
+      var cade = E.createActor(actors, "s10-cade", "cade", 325, { cape: true });
+      var sora = E.createActor(actors, "s10-sora", "sora_awake", 325, { cape: false });
+      var ghost1 = E.createActor(actors, "s10-g1", "sora_awake", 325, { cape: false });
+      var ghost2 = E.createActor(actors, "s10-g2", "sora_awake", 325, { cape: false });
+      var cam = document.getElementById("s10-cam");
+      var bg = document.getElementById("s10-bg");
+      var flash = document.getElementById("s10-flash");
+      var fcount = document.getElementById("s10-fcount");
+      var hud = document.getElementById("s10-hud");
+      var title = document.getElementById("s10-title");
+      var ctx = document.getElementById("s10-vfx").getContext("2d");
+      var capBox = document.getElementById("s10-cap");
+      var capSpk = document.getElementById("s10-spk");
+      var capTxt = document.getElementById("s10-txt");
+
+      var cues = [
+        [0.35, 7.00, "CADE", "Eight heals?! I'll burn through every one! Ten! Twenty! Forty!"],
+        [7.35, 17.02, "SORA", "Fireball after fireball crashed across the stone—and every burn vanished."],
+        [17.37, 22.00, "CADE", "Impossible! That was forty-nine! Take my fiftieth—INFERNO PILLAR!"],
+        [22.35, 30.15, "SORA", "Fifty fireballs. Zero scratches. My healing has NO LIMIT."]
+      ];
+
+      // Rapid barrage timings
+      var shots = [1.8, 2.7, 3.6, 4.5, 5.4, 6.4, 7.8, 9.0, 10.2, 11.4, 12.6, 13.8, 15.2];
+
+      var tl = gsap.timeline({ paused: true });
+      var state = { t: 0 };
+      tl.to(state, {
+        t: 32.702, duration: 32.702, ease: "none",
+        onUpdate: function () {
+          var t = state.t;
+          E.updateCaption(capBox, capSpk, capTxt, t, cues);
+          bg.style.transform = "scale(" + E.lerp(1.02, 1.15, t / 32.7).toFixed(3) + ")";
+
+          // Fireball counter 1 -> 49 -> 50!
+          if (t < 17.3) fcount.textContent = Math.min(49, Math.round(E.lerp(1, 49, E.clamp((t - 1.5) / 15.5, 0, 1))));
+          else fcount.textContent = "50";
+          hud.style.opacity = t < 26.5 ? "1" : E.clamp(1 - (t - 26.5) / 0.5, 0, 1).toFixed(2);
+
+          // Multi-phase battle positions!
+          var cx = 250, sx = 980, sWalk = 0, sJump = 0, cRot = 0, sRot = 0, cFlash = 0, cOp = 1;
+          var sAura = 0.85, cAura = 0.9;
+
+          // Phase A: Barrage (1.5..17.0) — Sora walks calmly straight through!
+          if (t >= 7.0 && t < 17.2) {
+            sx = E.lerp(980, 740, (t - 7.0) / 10.2);
+            sWalk = 0.85;
+            sAura = 1.0;
+          } else if (t >= 17.2 && t < 22.8) {
+            sx = 740;
+            sAura = 1.0;
+          }
+          // Phase C: Sora DASHES across arena & launches final counter strike at t=23.2!
+          if (t >= 23.0 && t < 23.75) {
+            var dp = E.easeOut((t - 23.0) / 0.75);
+            sx = E.lerp(740, 490, dp);
+            sJump = Math.sin(dp * Math.PI) * 90;
+            sRot = -18;
+          } else if (t >= 23.75) {
+            sx = E.lerp(490, 660, E.easeOut((t - 23.75) / 0.8));
+            sRot = 0;
+          }
+
+          // Cade fires repeatedly, then gets blasted back at t=23.75!
+          if (t >= 23.75) {
+            var kp = E.easeOut((t - 23.75) / 0.9);
+            cx = E.lerp(280, 210, kp);
+            cRot = -18 * kp;
+            cFlash = t < 24.15 ? 1 : 0;
+            cAura = 0.05;
+            cOp = 0.88;
+          } else {
+            cx = 280;
+            cRot = (t % 1.0 < 0.35 && t >= 1.5 && t < 16.5) ? 12 : 0;
+          }
+
+          cade.update({ x: cx, y: 595, facing: 1, rot: cRot, flash: cFlash, aura: cAura, opacity: cOp, talk: (t >= 0.4 && t <= 6.9) || (t >= 17.4 && t <= 21.9), t: t, seed: 3 });
+          sora.update({ x: sx, y: 595, jump: sJump, facing: -1, walk: sWalk, rot: sRot, aura: sAura, talk: (t >= 7.4 && t <= 16.9) || (t >= 22.4 && t <= 30.0), t: t, seed: 1 });
+
+          // Dash afterimages!
+          if (t >= 23.05 && t <= 23.85) {
+            ghost1.update({ x: sx + 75, y: 595, jump: sJump * 0.7, facing: -1, opacity: 0.42, aura: 0.6, t: t, seed: 1 });
+            ghost2.update({ x: sx + 150, y: 595, jump: sJump * 0.4, facing: -1, opacity: 0.22, aura: 0.4, t: t, seed: 1 });
+          } else {
+            ghost1.update({ x: -500, y: 0, opacity: 0, t: t });
+            ghost2.update({ x: -500, y: 0, opacity: 0, t: t });
+          }
+
+          // Camera shake & white hit-stop flash
+          var shake = 0;
+          for (var i = 0; i < shots.length; i++) {
+            var it = shots[i] + 0.55;
+            if (t >= it && t < it + 0.35) shake = Math.max(shake, (1 - (t - it) / 0.35) * 9);
+          }
+          if (t >= 19.2 && t < 22.0) shake = Math.max(shake, 13 * Math.sin(((t - 19.2) / 2.8) * Math.PI));
+          if (t >= 23.75 && t < 24.8) shake = Math.max(shake, 22 * (1 - (t - 23.75) / 1.05));
+          cam.style.transform = shake > 0.2
+            ? "translate(" + (Math.sin(t * 95) * shake).toFixed(1) + "px," + (Math.cos(t * 78) * shake).toFixed(1) + "px)"
+            : "translate(0px,0px)";
+
+          if ((t >= 19.3 && t <= 19.52) || (t >= 23.74 && t <= 24.02)) {
+            flash.style.opacity = "0.78";
+          } else {
+            flash.style.opacity = "0";
+          }
+
+          // Title finale slam!
+          if (t >= 26.2) {
+            var tp = E.easeOut((t - 26.2) / 0.55);
+            title.style.opacity = E.clamp((t - 26.2) / 0.3, 0, 1).toFixed(2);
+            title.style.transform = "scale(" + E.lerp(1.4, 1.0, tp).toFixed(3) + ")";
+          } else {
+            title.style.opacity = "0";
+          }
+
+          ctx.clearRect(0, 0, 1280, 720);
+          E.drawAmbient(ctx, 1280, 720, t, 36, "#fb923c", -70, -45, 3.6, 51);
+          if (t >= 22.0) E.drawAmbient(ctx, 1280, 720, t, 28, "#22f59a", 0, -140, 4.0, 61);
+
+          // Barrage fireballs + emerald barrier shatter
+          for (var j = 0; j < shots.length; j++) {
+            var st = shots[j];
+            if (t >= st && t <= st + 0.55) {
+              var fp = (t - st) / 0.55;
+              E.drawFireball(ctx, E.lerp(330, sx - 60, fp), 445 + (j % 3 - 1) * 42, 32, t, 1);
+            }
+            if (t >= st + 0.55 && t <= st + 1.05) {
+              E.drawExplosion(ctx, sx - 55, 445 + (j % 3 - 1) * 42, (t - (st + 0.55)) / 0.5, 130, "rgba(34,245,154,ALPHA)", "rgba(255,110,25,ALPHA)", 500 + j);
+            }
+          }
+
+          // 50th ULTIMATE INFERNO PILLAR! (19.0..22.5)
+          if (t >= 19.0 && t <= 22.5) {
+            E.drawSpeedLines(ctx, 1280, 720, 0.55, Math.floor(t * 24), "#ff6b4a");
+            E.drawFirePillar(ctx, sx, 620, 320, 680, (t - 19.0) / 3.5, t);
+            E.drawRuneCircle(ctx, sx, 602, 200, 50, t * 2.0, 0.95, "#22f59a");
+          }
+
+          // Final Emerald Dash Strike Shockwave! (23.7..27.0)
+          if (t >= 23.0 && t <= 24.5) {
+            E.drawSpeedLines(ctx, 1280, 720, 0.65, Math.floor(t * 30), "#22f59a");
+          }
+          if (t >= 23.72 && t <= 25.2) {
+            E.drawExplosion(ctx, 355, 455, (t - 23.72) / 1.48, 340, "rgba(34,245,154,ALPHA)", "rgba(56,189,248,ALPHA)", 909);
+          }
+          if (t >= 23.8 && t <= 28.0) {
+            E.drawHealDome(ctx, sx, 460, ((t - 23.8) / 4.2), 420, t);
+            E.drawRuneCircle(ctx, sx, 602, 210, 54, t * 1.3, 0.85, "#22f59a");
+          }
+        }
+      }, 0);
+
+      window.__timelines["scene-10-climax"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

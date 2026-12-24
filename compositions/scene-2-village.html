@@ -1,0 +1,101 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #1a150e; font-family: 'Inter', system-ui, sans-serif; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s2-actors, #s2-vfx { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    .loc-card { position: absolute; top: 30px; left: 56px; padding: 10px 22px; border-radius: 12px; background: rgba(24,18,10,0.82); border: 2px solid #f59e0b; opacity: 0; }
+    .loc-card .k { font-size: 20px; font-weight: 900; color: #fde047; letter-spacing: 0.12em; }
+    .loc-card .v { font-size: 26px; font-weight: 900; color: #fff; }
+    .cap-wrap { position: absolute; left: 100px; right: 100px; bottom: 32px; text-align: center; pointer-events: none; }
+    .cap-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 14px; background: rgba(12,10,8,0.88); border: 2px solid rgba(250,204,21,0.3); color: #fff; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .spk { padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="scene-2-village" data-start="14.796" data-duration="27.438" data-width="1280" data-height="720">
+    <img id="s2-bg" class="bg-img" src="assets/images/bg_village.jpg" alt="Oakhaven Village" />
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,200,110,0.08) 0%, rgba(16,12,8,0.35) 100%);"></div>
+    <div id="s2-actors"></div>
+    <canvas id="s2-vfx" width="1280" height="720"></canvas>
+    <div id="s2-loc" class="loc-card">
+      <div class="k">CHAPTER 1 · ORIGIN</div>
+      <div class="v">OAKHAVEN — SIMPLE VILLAGE</div>
+    </div>
+    <div class="cap-wrap">
+      <div id="s2-cap" class="cap-pill"><span id="s2-spk" class="spk">SORA</span><span id="s2-txt"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var E = window.HFEngine;
+      var actors = document.getElementById("s2-actors");
+      var sora = E.createActor(actors, "s2-sora", "sora_village", 330, { cape: false });
+      var bg = document.getElementById("s2-bg");
+      var loc = document.getElementById("s2-loc");
+      var ctx = document.getElementById("s2-vfx").getContext("2d");
+      var capBox = document.getElementById("s2-cap");
+      var capSpk = document.getElementById("s2-spk");
+      var capTxt = document.getElementById("s2-txt");
+
+      var cues = [
+        [0.35, 6.2, "SORA", "To understand how I broke the limit, know where I was born."],
+        [6.3, 12.1, "SORA", "Oakhaven: just dirt roads, wooden cottages, and sunrise labor."],
+        [12.46, 19.6, "SORA", "No golden armor. No famous bloodline. Just herbs and bandages."],
+        [19.7, 26.8, "SORA", "There I learned: you never stop healing just because you're tired."]
+      ];
+
+      var tl = gsap.timeline({ paused: true });
+      var state = { t: 0 };
+      tl.to(state, {
+        t: 27.438, duration: 27.438, ease: "none",
+        onUpdate: function () {
+          var t = state.t;
+          E.updateCaption(capBox, capSpk, capTxt, t, cues);
+
+          // Gentle sunrise camera pan
+          bg.style.transform = "scale(" + E.lerp(1.03, 1.11, t / 27.4).toFixed(3) + ") translateX(" + E.lerp(0, -28, t / 27.4).toFixed(1) + "px)";
+          loc.style.opacity = (t < 0.6 ? t / 0.6 : t > 7.5 ? E.clamp(1 - (t - 7.5) / 0.6, 0, 1) : 1).toFixed(2);
+
+          // Sora walks in along the cobblestone dirt road, stops center-left, kneels to tend healing light, then stands & waves/smiles
+          var sx = 460, walk = 0, kneel = 0, aura = 0.08, talk = true;
+          if (t < 6.5) {
+            sx = E.lerp(110, 560, t / 6.5);
+            walk = 0.9;
+          } else if (t >= 13.0 && t <= 19.2) {
+            sx = 560;
+            var kp = t < 14.0 ? (t - 13.0) : t > 18.2 ? 1 - (t - 18.2) : 1;
+            kneel = E.clamp(kp, 0, 1);
+            aura = 0.55 * kneel;
+          } else if (t >= 19.5) {
+            sx = E.lerp(560, 740, E.clamp((t - 19.5) / 6.5, 0, 1));
+            walk = t < 26.0 ? 0.75 : 0;
+            aura = 0.35;
+          }
+          sora.update({ x: sx, y: 605, facing: 1, walk: walk, kneel: kneel, aura: aura, talk: talk && t > 0.35 && t < 26.6, t: t, seed: 3 });
+
+          ctx.clearRect(0, 0, 1280, 720);
+          // Warm golden sunrise dust/pollen
+          E.drawAmbient(ctx, 1280, 720, t, 36, "#fde68a", 24, -14, 3.5, 22);
+          // Gentle chimney smoke puffs drifting up
+          for (var i = 0; i < 6; i++) {
+            var sp = ((t * 0.28) + i * 0.17) % 1;
+            E.drawDustPuff(ctx, 290 + sp * 45 + Math.sin(t * 2 + i) * 8, 220 - sp * 130, sp, 22, "rgba(255,245,225,0.45)");
+            E.drawDustPuff(ctx, 1020 + sp * 35, 240 - sp * 110, sp, 18, "rgba(255,245,225,0.4)");
+          }
+          // Soft green healing herb aura when Sora kneels
+          if (t >= 13.4 && t <= 19.2) {
+            var hp = ((t - 13.4) / 2.2) % 1;
+            E.drawRuneCircle(ctx, sx + 10, 610, 92, 24, t * 0.9, 0.55 * kneel, "#4ade80");
+            E.drawHealDome(ctx, sx, 495, hp, 130, t);
+          }
+          // Soft floating green leaves near end
+          if (t >= 19.5) {
+            E.drawAmbient(ctx, 1280, 720, t, 18, "#4ade80", 36, -26, 4.0, 55);
+          }
+        }
+      }, 0);
+
+      window.__timelines["scene-2-village"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

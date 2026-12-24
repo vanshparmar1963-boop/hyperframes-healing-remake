@@ -1,0 +1,107 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #0c0810; font-family: 'Inter', system-ui, sans-serif; }
+    #s9-cam { position: absolute; inset: 0; width: 1280px; height: 720px; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.15) brightness(0.84) hue-rotate(-14deg); }
+    #s9-actors, #s9-vfx { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    #s9-flash { position: absolute; inset: 0; background: #22f59a; opacity: 0; pointer-events: none; }
+    .cap-wrap { position: absolute; left: 100px; right: 100px; bottom: 32px; text-align: center; pointer-events: none; }
+    .cap-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 14px; background: rgba(8,6,14,0.88); border: 2px solid rgba(255,107,74,0.38); color: #fff; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .spk { padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="scene-9-ambush" data-start="205.176" data-duration="20.18" data-width="1280" data-height="720">
+    <div id="s9-cam">
+      <img id="s9-bg" class="bg-img" src="assets/images/arena.jpg" alt="Ambush Arena Yard" />
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(160,50,15,0.22) 0%, rgba(12,6,16,0.55) 100%);"></div>
+      <div id="s9-actors"></div>
+      <canvas id="s9-vfx" width="1280" height="720"></canvas>
+    </div>
+    <div id="s9-flash"></div>
+    <div class="cap-wrap">
+      <div id="s9-cap" class="cap-pill"><span id="s9-spk" class="spk">SORA</span><span id="s9-txt"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var E = window.HFEngine;
+      var actors = document.getElementById("s9-actors");
+      var cade = E.createActor(actors, "s9-cade", "cade", 320, { cape: true });
+      var yuna = E.createActor(actors, "s9-yuna", "yuna", 295, { cape: false });
+      var sora = E.createActor(actors, "s9-sora", "sora_awake", 320, { cape: false });
+      var cam = document.getElementById("s9-cam");
+      var flash = document.getElementById("s9-flash");
+      var ctx = document.getElementById("s9-vfx").getContext("2d");
+      var capBox = document.getElementById("s9-cap");
+      var capSpk = document.getElementById("s9-spk");
+      var capTxt = document.getElementById("s9-txt");
+
+      var cues = [
+        [0.35, 7.65, "SORA", "The next morning, Cade ambushed Yuna before she could lift her guard!"],
+        [8.00, 13.56, "CADE", "You can barely close your hand! Say goodbye to your spot!"],
+        [13.91, 19.53, "SORA", "Enough, Cade! By duel law, you're fighting me now!"]
+      ];
+
+      var tl = gsap.timeline({ paused: true });
+      var state = { t: 0 };
+      tl.to(state, {
+        t: 20.18, duration: 20.18, ease: "none",
+        onUpdate: function () {
+          var t = state.t;
+          E.updateCaption(capBox, capSpk, capTxt, t, cues);
+
+          // Cade blasts Yuna -> Yuna kneels hurt -> Sora DASHES between them and shields!
+          cade.update({ x: 280, y: 590, facing: 1, walk: 0, aura: t >= 2.2 ? 0.9 : 0.4, talk: (t >= 8.0 && t <= 13.5), rot: (t >= 3.2 && t < 3.8) ? 14 : 0, t: t, seed: 2 });
+
+          var yKneel = t >= 4.2 ? E.clamp((t - 4.2) / 0.5, 0, 1) : 0;
+          var yFlash = (t >= 4.0 && t <= 4.35) ? 1 : 0;
+          yuna.update({ x: t >= 4.0 ? 970 : 880, y: 590, facing: 1, kneel: yKneel, flash: yFlash, aura: t < 4.0 ? 0.6 : 0.1, t: t, seed: 8 });
+
+          // Sora rockets in from right at t=13.5!
+          var sOp = t < 13.4 ? 0 : 1;
+          var sx = t < 13.9 ? E.lerp(1220, 690, E.easeOut((t - 13.4) / 0.5)) : 690;
+          var sJump = (t >= 13.4 && t < 13.9) ? Math.sin(((t - 13.4) / 0.5) * Math.PI) * 65 : 0;
+          sora.update({ x: sx, y: 590, jump: sJump, facing: -1, aura: t >= 13.8 ? 1.0 : 0.2, talk: (t >= 13.95 && t <= 19.4), opacity: sOp, t: t, seed: 1 });
+
+          var shake = 0;
+          if (t >= 4.0 && t < 4.65) shake = (1 - (t - 4.0) / 0.65) * 14;
+          if (t >= 14.3 && t < 14.9) shake = (1 - (t - 14.3) / 0.6) * 12;
+          cam.style.transform = shake > 0.2
+            ? "translate(" + (Math.sin(t * 80) * shake).toFixed(1) + "px," + (Math.cos(t * 70) * shake).toFixed(1) + "px)"
+            : "translate(0px,0px)";
+          flash.style.opacity = (t >= 14.35 && t <= 14.55) ? (0.65 * (1 - (t - 14.35) / 0.2)).toFixed(2) : "0";
+
+          ctx.clearRect(0, 0, 1280, 720);
+          E.drawAmbient(ctx, 1280, 720, t, 28, "#fb923c", -45, -24, 3.2, 44);
+
+          // Ambush blast hitting Yuna (t=3.3..4.8)
+          if (t >= 3.3 && t <= 4.05) {
+            E.drawFireball(ctx, E.lerp(350, 880, (t - 3.3) / 0.75), 455, 36, t, 1);
+          }
+          if (t >= 4.0 && t <= 4.85) {
+            E.drawExplosion(ctx, 910, 455, (t - 4.0) / 0.85, 210, "rgba(255,115,29,ALPHA)", "rgba(185,28,28,ALPHA)", 303);
+          }
+          // Yuna's sparking lightning struggle
+          if (t >= 1.5 && t <= 3.9) {
+            E.drawLightning(ctx, 840, 460, 720, 440, Math.floor(t * 20), "#fde047", 4);
+          }
+          // Second blast blocked by Sora's emerald barrier!
+          if (t >= 13.7 && t <= 14.35) {
+            E.drawFireball(ctx, E.lerp(350, 635, (t - 13.7) / 0.65), 455, 42, t, 1);
+          }
+          if (t >= 14.35 && t <= 15.2) {
+            E.drawExplosion(ctx, 640, 455, (t - 14.35) / 0.85, 195, "rgba(34,245,154,ALPHA)", "rgba(255,115,29,ALPHA)", 404);
+          }
+          if (t >= 13.8) {
+            E.drawSpeedLines(ctx, 1280, 720, t < 15.0 ? 0.35 : 0.14, Math.floor(t * 22), "#22f59a");
+            E.drawRuneCircle(ctx, sx, 595, 130, 34, t * 1.8, 0.85, "#22f59a");
+            E.drawHealDome(ctx, sx, 455, ((t - 13.8) / 2.2) % 1, 185, t);
+          }
+        }
+      }, 0);
+
+      window.__timelines["scene-9-ambush"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

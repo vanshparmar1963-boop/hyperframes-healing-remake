@@ -2,40 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="viewport" content="width=1280, height=720" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-    <script src="assets/js/characters.js"></script>
+    <script src="assets/js/engine.js"></script>
     <style>
       :root {
         --ground: #050814;
         --ink: #ffffff;
-        --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+        --font-display: 'Inter', system-ui, sans-serif;
       }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: var(--ground);
-      }
-      #root {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        font-family: var(--font-display);
-      }
-      .scene-host {
-        position: absolute;
-        inset: 0;
-        width: 1920px;
-        height: 1080px;
-      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1280px; height: 720px; font-family: var(--font-display); }
+      .scene-host { position: absolute; inset: 0; width: 1280px; height: 720px; }
     </style>
   </head>
   <body>
@@ -43,79 +22,183 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="64.5"
-      data-width="1920"
-      data-height="1080"
-      data-fps="30"
+      data-duration="258.058"
+      data-width="1280"
+      data-height="720"
+      data-fps="24"
     >
-      <!-- Graphics scenes (one sub-composition per scene) -->
+      <!-- 10 Scene Sub-Compositions (4m 18s full animated story + arena fight) -->
       <div
-        id="scene-1-host"
+        id="scene-1-hook-host"
         class="clip scene-host"
-        data-composition-id="scene-1-arena"
-        data-start="0"
-        data-duration="14.5"
+        data-composition-id="scene-1-hook"
+        data-start="0.0"
+        data-duration="14.796"
         data-track-index="0"
         data-track-kind="graphics"
-        data-composition-src="compositions/scene-1-arena.html"
+        data-composition-src="compositions/scene-1-hook.html"
       ></div>
       <div
-        id="scene-2-host"
+        id="scene-2-village-host"
         class="clip scene-host"
-        data-composition-id="scene-2-statue"
-        data-start="14.5"
-        data-duration="16.5"
+        data-composition-id="scene-2-village"
+        data-start="14.796"
+        data-duration="27.438"
         data-track-index="0"
         data-track-kind="graphics"
-        data-composition-src="compositions/scene-2-statue.html"
+        data-composition-src="compositions/scene-2-village.html"
       ></div>
       <div
-        id="scene-3-host"
+        id="scene-3-palace-host"
         class="clip scene-host"
-        data-composition-id="scene-3-infirmary"
-        data-start="31.0"
-        data-duration="15.2"
+        data-composition-id="scene-3-palace"
+        data-start="42.234"
+        data-duration="25.004"
         data-track-index="0"
         data-track-kind="graphics"
-        data-composition-src="compositions/scene-3-infirmary.html"
+        data-composition-src="compositions/scene-3-palace.html"
       ></div>
       <div
-        id="scene-4-host"
+        id="scene-4-gate-host"
         class="clip scene-host"
-        data-composition-id="scene-4-infinity"
-        data-start="46.2"
-        data-duration="8.0"
+        data-composition-id="scene-4-gate"
+        data-start="67.238"
+        data-duration="21.5"
         data-track-index="0"
         data-track-kind="graphics"
-        data-composition-src="compositions/scene-4-infinity.html"
+        data-composition-src="compositions/scene-4-gate.html"
       ></div>
       <div
-        id="scene-5-host"
+        id="scene-5-ceremony-host"
         class="clip scene-host"
-        data-composition-id="scene-5-climax"
-        data-start="54.2"
-        data-duration="10.3"
+        data-composition-id="scene-5-ceremony"
+        data-start="88.738"
+        data-duration="37.44"
         data-track-index="0"
         data-track-kind="graphics"
-        data-composition-src="compositions/scene-5-climax.html"
+        data-composition-src="compositions/scene-5-ceremony.html"
+      ></div>
+      <div
+        id="scene-6-awake-host"
+        class="clip scene-host"
+        data-composition-id="scene-6-awake"
+        data-start="126.178"
+        data-duration="26.824"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-6-awake.html"
+      ></div>
+      <div
+        id="scene-7-infirmary-host"
+        class="clip scene-host"
+        data-composition-id="scene-7-infirmary"
+        data-start="153.002"
+        data-duration="31.244"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-7-infirmary.html"
+      ></div>
+      <div
+        id="scene-8-wrist-host"
+        class="clip scene-host"
+        data-composition-id="scene-8-wrist"
+        data-start="184.246"
+        data-duration="20.93"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-8-wrist.html"
+      ></div>
+      <div
+        id="scene-9-ambush-host"
+        class="clip scene-host"
+        data-composition-id="scene-9-ambush"
+        data-start="205.176"
+        data-duration="20.18"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-9-ambush.html"
+      ></div>
+      <div
+        id="scene-10-climax-host"
+        class="clip scene-host"
+        data-composition-id="scene-10-climax"
+        data-start="225.356"
+        data-duration="32.702"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-10-climax.html"
       ></div>
 
-      <!-- Voiceover narration tracks -->
-      <audio id="vo-1" class="clip" src="assets/audio/vo1.mp3" data-start="0" data-duration="13.9" data-track-index="1" data-volume="1.0"></audio>
-      <audio id="vo-2" class="clip" src="assets/audio/vo2.mp3" data-start="14.5" data-duration="15.9" data-track-index="1" data-volume="1.0"></audio>
-      <audio id="vo-3" class="clip" src="assets/audio/vo3.mp3" data-start="31.0" data-duration="14.6" data-track-index="1" data-volume="1.0"></audio>
-      <audio id="vo-4" class="clip" src="assets/audio/vo4.mp3" data-start="46.2" data-duration="7.25" data-track-index="1" data-volume="1.0"></audio>
-      <audio id="vo-5" class="clip" src="assets/audio/vo5.mp3" data-start="54.2" data-duration="9.22" data-track-index="1" data-volume="1.0"></audio>
+      <!-- Multi-voice dialogue & narration (Sora, Cade, Yuna, Arbiter) -->
+      <audio id="vo-s1_01" class="clip" src="assets/audio/v2/s1_01.mp3" data-start="0.35" data-duration="13.296" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s2_01" class="clip" src="assets/audio/v2/s2_01.mp3" data-start="15.146" data-duration="11.76" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s2_02" class="clip" src="assets/audio/v2/s2_02.mp3" data-start="27.256" data-duration="14.328" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s3_01" class="clip" src="assets/audio/v2/s3_01.mp3" data-start="42.584" data-duration="10.584" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s3_02" class="clip" src="assets/audio/v2/s3_02.mp3" data-start="53.518" data-duration="7.488" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s3_03" class="clip" src="assets/audio/v2/s3_03.mp3" data-start="61.356" data-duration="5.232" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s4_01" class="clip" src="assets/audio/v2/s4_01.mp3" data-start="67.588" data-duration="9.6" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s4_02" class="clip" src="assets/audio/v2/s4_02.mp3" data-start="77.538" data-duration="6.096" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s4_03" class="clip" src="assets/audio/v2/s4_03.mp3" data-start="83.984" data-duration="4.104" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s5_01" class="clip" src="assets/audio/v2/s5_01.mp3" data-start="89.088" data-duration="8.376" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s5_02" class="clip" src="assets/audio/v2/s5_02.mp3" data-start="97.814" data-duration="7.8" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s5_03" class="clip" src="assets/audio/v2/s5_03.mp3" data-start="105.964" data-duration="6.576" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s5_04" class="clip" src="assets/audio/v2/s5_04.mp3" data-start="112.89" data-duration="5.88" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s5_05" class="clip" src="assets/audio/v2/s5_05.mp3" data-start="119.12" data-duration="6.408" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s6_01" class="clip" src="assets/audio/v2/s6_01.mp3" data-start="126.528" data-duration="9.792" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s6_02" class="clip" src="assets/audio/v2/s6_02.mp3" data-start="136.67" data-duration="8.592" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s6_03" class="clip" src="assets/audio/v2/s6_03.mp3" data-start="145.612" data-duration="6.24" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s7_01" class="clip" src="assets/audio/v2/s7_01.mp3" data-start="153.352" data-duration="9.744" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s7_02" class="clip" src="assets/audio/v2/s7_02.mp3" data-start="163.446" data-duration="8.304" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s7_03" class="clip" src="assets/audio/v2/s7_03.mp3" data-start="172.1" data-duration="11.496" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s8_01" class="clip" src="assets/audio/v2/s8_01.mp3" data-start="184.596" data-duration="10.296" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s8_02" class="clip" src="assets/audio/v2/s8_02.mp3" data-start="195.242" data-duration="8.784" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s9_01" class="clip" src="assets/audio/v2/s9_01.mp3" data-start="205.526" data-duration="7.296" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s9_02" class="clip" src="assets/audio/v2/s9_02.mp3" data-start="213.172" data-duration="5.568" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s9_03" class="clip" src="assets/audio/v2/s9_03.mp3" data-start="219.09" data-duration="5.616" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s10_01" class="clip" src="assets/audio/v2/s10_01.mp3" data-start="225.706" data-duration="6.648" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s10_02" class="clip" src="assets/audio/v2/s10_02.mp3" data-start="232.704" data-duration="9.672" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s10_03" class="clip" src="assets/audio/v2/s10_03.mp3" data-start="242.726" data-duration="4.632" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-s10_04" class="clip" src="assets/audio/v2/s10_04.mp3" data-start="247.708" data-duration="7.8" data-track-index="1" data-volume="1.0"></audio>
 
-      <!-- Sound effects -->
-      <audio id="sfx-whoosh-1" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="0.1" data-duration="1.5" data-track-index="2" data-volume="0.55"></audio>
-      <audio id="sfx-impact-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="10.6" data-duration="1.8" data-track-index="2" data-volume="0.65"></audio>
-      <audio id="sfx-chime-2" class="clip" src="assets/sfx/chime.mp3" data-start="26.7" data-duration="1.8" data-track-index="2" data-volume="0.6"></audio>
-      <audio id="sfx-sparkle-4" class="clip" src="assets/sfx/sparkle.mp3" data-start="50.2" data-duration="1.8" data-track-index="2" data-volume="0.7"></audio>
-      <audio id="sfx-impact-5" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="59.2" data-duration="2.0" data-track-index="2" data-volume="0.75"></audio>
+      <!-- Battle, awakening, lightning, and reveal SFX -->
+      <audio id="sfx-s1-whoosh" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="0.05" data-duration="1.50" data-track-index="2" data-volume="0.50"></audio>
+      <audio id="sfx-s1-f1" class="clip" src="assets/sfx/fire_blast.mp3" data-start="3.75" data-duration="1.00" data-track-index="2" data-volume="0.72"></audio>
+      <audio id="sfx-s1-f9" class="clip" src="assets/sfx/fire_blast.mp3" data-start="7.85" data-duration="1.00" data-track-index="2" data-volume="0.85"></audio>
+      <audio id="sfx-s1-exp9" class="clip" src="assets/sfx/explosion.mp3" data-start="8.62" data-duration="1.70" data-track-index="3" data-volume="0.90"></audio>
+      <audio id="sfx-s1-heal" class="clip" src="assets/sfx/heal_aura.mp3" data-start="9.75" data-duration="2.10" data-track-index="2" data-volume="0.70"></audio>
+      <audio id="sfx-s2-cut" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="14.80" data-duration="0.80" data-track-index="2" data-volume="0.42"></audio>
+      <audio id="sfx-s2-heal" class="clip" src="assets/sfx/heal_aura.mp3" data-start="28.20" data-duration="2.10" data-track-index="2" data-volume="0.45"></audio>
+      <audio id="sfx-s3-cut" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="42.23" data-duration="1.40" data-track-index="2" data-volume="0.48"></audio>
+      <audio id="sfx-s3-fire" class="clip" src="assets/sfx/fire_blast.mp3" data-start="61.43" data-duration="1.00" data-track-index="2" data-volume="0.65"></audio>
+      <audio id="sfx-s4-cut" class="clip" src="assets/sfx/whoosh.mp3" data-start="67.24" data-duration="0.80" data-track-index="2" data-volume="0.40"></audio>
+      <audio id="sfx-s5-cadeS" class="clip" src="assets/sfx/fire_blast.mp3" data-start="101.14" data-duration="1.10" data-track-index="2" data-volume="0.78"></audio>
+      <audio id="sfx-s5-boomS" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="106.20" data-duration="1.80" data-track-index="2" data-volume="0.82"></audio>
+      <audio id="sfx-s5-errF" class="clip" src="assets/sfx/error.mp3" data-start="119.50" data-duration="1.20" data-track-index="2" data-volume="0.65"></audio>
+      <audio id="sfx-s6-rise" class="clip" src="assets/sfx/riser.mp3" data-start="142.20" data-duration="3.00" data-track-index="2" data-volume="0.72"></audio>
+      <audio id="sfx-s6-eye" class="clip" src="assets/sfx/chime.mp3" data-start="138.00" data-duration="1.80" data-track-index="3" data-volume="0.62"></audio>
+      <audio id="sfx-s6-awake" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="145.38" data-duration="2.00" data-track-index="2" data-volume="0.88"></audio>
+      <audio id="sfx-s6-heal" class="clip" src="assets/sfx/heal_aura.mp3" data-start="145.60" data-duration="2.20" data-track-index="3" data-volume="0.70"></audio>
+      <audio id="sfx-s7-zap" class="clip" src="assets/sfx/lightning_zap.mp3" data-start="163.80" data-duration="1.00" data-track-index="2" data-volume="0.60"></audio>
+      <audio id="sfx-s7-heal" class="clip" src="assets/sfx/heal_aura.mp3" data-start="173.00" data-duration="2.20" data-track-index="2" data-volume="0.65"></audio>
+      <audio id="sfx-s8-sp" class="clip" src="assets/sfx/sparkle.mp3" data-start="196.60" data-duration="1.80" data-track-index="2" data-volume="0.72"></audio>
+      <audio id="sfx-s8-chime" class="clip" src="assets/sfx/chime.mp3" data-start="197.70" data-duration="1.80" data-track-index="3" data-volume="0.75"></audio>
+      <audio id="sfx-s9-zap" class="clip" src="assets/sfx/lightning_zap.mp3" data-start="206.80" data-duration="1.00" data-track-index="2" data-volume="0.65"></audio>
+      <audio id="sfx-s9-f1" class="clip" src="assets/sfx/fire_blast.mp3" data-start="208.48" data-duration="1.00" data-track-index="2" data-volume="0.78"></audio>
+      <audio id="sfx-s9-exp1" class="clip" src="assets/sfx/explosion.mp3" data-start="209.18" data-duration="1.60" data-track-index="3" data-volume="0.85"></audio>
+      <audio id="sfx-s9-blk" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="219.53" data-duration="1.80" data-track-index="2" data-volume="0.88"></audio>
+      <audio id="sfx-s9-hl" class="clip" src="assets/sfx/heal_aura.mp3" data-start="219.60" data-duration="2.00" data-track-index="3" data-volume="0.65"></audio>
+      <audio id="sfx-s10-b1" class="clip" src="assets/sfx/fire_blast.mp3" data-start="227.16" data-duration="1.00" data-track-index="2" data-volume="0.70"></audio>
+      <audio id="sfx-s10-b2" class="clip" src="assets/sfx/explosion.mp3" data-start="228.56" data-duration="1.50" data-track-index="2" data-volume="0.72"></audio>
+      <audio id="sfx-s10-b3" class="clip" src="assets/sfx/fire_blast.mp3" data-start="231.76" data-duration="1.00" data-track-index="2" data-volume="0.70"></audio>
+      <audio id="sfx-s10-b4" class="clip" src="assets/sfx/explosion.mp3" data-start="235.16" data-duration="1.50" data-track-index="2" data-volume="0.72"></audio>
+      <audio id="sfx-s10-b5" class="clip" src="assets/sfx/fire_blast.mp3" data-start="239.16" data-duration="1.00" data-track-index="2" data-volume="0.75"></audio>
+      <audio id="sfx-s10-inf" class="clip" src="assets/sfx/explosion.mp3" data-start="244.56" data-duration="1.80" data-track-index="2" data-volume="0.95"></audio>
+      <audio id="sfx-s10-dash" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="248.40" data-duration="1.20" data-track-index="2" data-volume="0.85"></audio>
+      <audio id="sfx-s10-fin" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="249.08" data-duration="2.20" data-track-index="3" data-volume="0.95"></audio>
+      <audio id="sfx-s10-hlfin" class="clip" src="assets/sfx/heal_aura.mp3" data-start="249.30" data-duration="2.20" data-track-index="3" data-volume="0.82"></audio>
 
-      <!-- Background music -->
-      <audio id="bgm-main" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="64.5" data-track-index="3" data-volume="0.45"></audio>
+      <!-- Dynamic 262s multi-act fantasy soundtrack -->
+      <audio id="bgm-epic" class="clip" src="assets/audio/v2/bgm_epic.mp3" data-start="0" data-duration="258.058" data-track-index="4" data-volume="0.28"></audio>
     </div>
 
     <script>

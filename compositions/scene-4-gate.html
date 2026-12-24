@@ -1,0 +1,70 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #0c1424; font-family: 'Inter', system-ui, sans-serif; }
+    .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s4-actors, #s4-vfx { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; }
+    .cap-wrap { position: absolute; left: 100px; right: 100px; bottom: 32px; text-align: center; pointer-events: none; }
+    .cap-pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 14px; background: rgba(6,10,20,0.88); border: 2px solid rgba(186,230,253,0.28); color: #fff; font-size: 24px; font-weight: 800; line-height: 1.25; }
+    .spk { padding: 4px 12px; border-radius: 8px; font-size: 20px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="scene-4-gate" data-start="67.238" data-duration="21.5" data-width="1280" data-height="720">
+    <img id="s4-bg" class="bg-img" src="assets/images/bg_academy_gate.jpg" alt="Royal Academy Gate" />
+    <div id="s4-actors"></div>
+    <canvas id="s4-vfx" width="1280" height="720"></canvas>
+    <div class="cap-wrap">
+      <div id="s4-cap" class="cap-pill"><span id="s4-spk" class="spk">SORA</span><span id="s4-txt"></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var E = window.HFEngine;
+      var actors = document.getElementById("s4-actors");
+      var sora = E.createActor(actors, "s4-sora", "sora", 305, { cape: false });
+      var cade = E.createActor(actors, "s4-cade", "cade_noble", 325, { cape: true, crown: false });
+      var bg = document.getElementById("s4-bg");
+      var ctx = document.getElementById("s4-vfx").getContext("2d");
+      var capBox = document.getElementById("s4-cap");
+      var capSpk = document.getElementById("s4-spk");
+      var capTxt = document.getElementById("s4-txt");
+
+      var cues = [
+        [0.35, 9.95, "SORA", "At fifteen, the kingdom sent us both across the academy bridge."],
+        [10.30, 16.40, "CADE", "Out of my way, village rat. This academy isn't for peasants."],
+        [16.75, 20.85, "SORA", "I didn't argue. I just kept walking straight toward the Great Hall."]
+      ];
+
+      var tl = gsap.timeline({ paused: true });
+      var state = { t: 0 };
+      tl.to(state, {
+        t: 21.5, duration: 21.5, ease: "none",
+        onUpdate: function () {
+          var t = state.t;
+          E.updateCaption(capBox, capSpk, capTxt, t, cues);
+          bg.style.transform = "scale(" + E.lerp(1.0, 1.12, t / 21.5).toFixed(3) + ")";
+
+          // Both characters walk across bridge and confront in center!
+          var sx = t < 7.5 ? E.lerp(120, 460, t / 7.5) : t < 16.6 ? 460 : E.lerp(460, 640, (t - 16.6) / 4.9);
+          var sScale = t < 16.6 ? 1.0 : E.lerp(1.0, 0.72, (t - 16.6) / 4.9);
+          var sWalk = (t < 7.5 || t >= 16.6) ? 0.9 : 0;
+
+          var cx = t < 8.0 ? E.lerp(1160, 810, t / 8.0) : t < 16.6 ? 810 : E.lerp(810, 1180, (t - 16.6) / 3.8);
+          var cWalk = (t < 8.0 || t >= 16.6) ? 0.9 : 0;
+
+          sora.update({ x: sx, y: 600, scale: sScale, facing: 1, walk: sWalk, talk: (t >= 0.4 && t <= 9.8) || (t >= 16.8 && t <= 20.7), aura: t >= 16.6 ? 0.35 : 0.1, t: t, seed: 7 });
+          cade.update({ x: cx, y: 605, facing: t < 16.6 ? -1 : 1, walk: cWalk, talk: t >= 10.3 && t <= 16.4, aura: t >= 10.2 && t < 16.6 ? 0.65 : 0.15, t: t, seed: 9 });
+
+          ctx.clearRect(0, 0, 1280, 720);
+          // Falling pink cherry blossom petals!
+          E.drawAmbient(ctx, 1280, 720, t, 42, "#fbcfe8", -40, 38, 4.2, 88);
+          if (t >= 10.2 && t <= 16.5) {
+            E.drawSpeedLines(ctx, 1280, 720, 0.18, Math.floor(t * 16), "#ff6b4a");
+          }
+        }
+      }, 0);
+
+      window.__timelines["scene-4-gate"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>
