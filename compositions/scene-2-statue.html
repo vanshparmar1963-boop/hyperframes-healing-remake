@@ -1,0 +1,179 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #040710;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .bg-wrap { position: absolute; inset: 0; overflow: hidden; }
+    .bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75) contrast(1.1);
+      will-change: transform;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, transparent 25%, rgba(4, 7, 16, 0.88) 100%);
+    }
+    .eyes-hud {
+      position: absolute;
+      top: 110px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 24px 44px;
+      border-radius: 22px;
+      background: rgba(6, 10, 22, 0.86);
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+    .hud-label {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+    }
+    .eyes-grid {
+      display: flex;
+      gap: 24px;
+    }
+    .eye-orb {
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 2px solid #334155;
+      box-shadow: none;
+    }
+    .rank-stamp {
+      position: absolute;
+      top: 300px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 16px 46px;
+      border-radius: 18px;
+      font-size: 56px;
+      font-weight: 950;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+      background: rgba(220, 38, 38, 0.9);
+      border: 4px solid #fca5a5;
+      box-shadow: 0 0 50px rgba(220, 38, 38, 0.7);
+      opacity: 0;
+    }
+    .awakened-banner {
+      position: absolute;
+      top: 300px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 16px 46px;
+      border-radius: 18px;
+      font-size: 52px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      color: #04131c;
+      background: linear-gradient(135deg, #38bdf8, #22f59a);
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.85);
+      opacity: 0;
+    }
+    .caption-box {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 88px;
+      text-align: center;
+    }
+    .caption-line {
+      display: inline-block;
+      padding: 16px 32px;
+      border-radius: 16px;
+      background: rgba(6, 9, 19, 0.84);
+      border: 2px solid rgba(56, 189, 248, 0.22);
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.3;
+      opacity: 0;
+    }
+    .hl-cyan { color: #38bdf8; }
+    .hl-red { color: #ff6b4a; }
+    .hl-green { color: #22f59a; }
+  </style>
+
+  <div id="root" data-composition-id="scene-2-statue" data-start="14.5" data-duration="16.5" data-width="1920" data-height="1080">
+    <div class="bg-wrap">
+      <img id="s2-bg" class="bg-img" src="assets/images/statue.jpg" alt="Six-Eyed Statue Hall" />
+      <div class="vignette"></div>
+    </div>
+
+    <div id="s2-hud" class="eyes-hud">
+      <div id="s2-hud-label" class="hud-label">AWAKENING STATUE · SIX EYES</div>
+      <div class="eyes-grid">
+        <div id="eye1" class="eye-orb"></div>
+        <div id="eye2" class="eye-orb"></div>
+        <div id="eye3" class="eye-orb"></div>
+        <div id="eye4" class="eye-orb"></div>
+        <div id="eye5" class="eye-orb"></div>
+        <div id="eye6" class="eye-orb"></div>
+      </div>
+    </div>
+
+    <div id="s2-rankf" class="rank-stamp">RANK F</div>
+    <div id="s2-awake" class="awakened-banner">ALL SIX EYES OPENED</div>
+
+    <div class="caption-box">
+      <div id="s2-cap1" class="caption-line">At fifteen, you kneel before the <span class="hl-cyan">six-eyed stone statue</span>.</div>
+      <div id="s2-cap2" class="caption-line">For Cade, all six eyes opened—<span class="hl-red">Rank S</span>. For me, one barely cracked, and shut.</div>
+      <div id="s2-cap3" class="caption-line">They gave me <span class="hl-red">Rank F</span>. Until that night... when <span class="hl-green">all six eyes opened for me</span>.</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const eyes = ["#eye1", "#eye2", "#eye3", "#eye4", "#eye5", "#eye6"];
+
+      tl.fromTo("#s2-bg", { scale: 1.0 }, { scale: 1.12, duration: 16.5, ease: "none" }, 0);
+      tl.fromTo("#s2-hud", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.2);
+
+      // Cade's 6 eyes open red-gold
+      tl.to(eyes, { backgroundColor: "#ff4d2e", borderColor: "#fca5a5", boxShadow: "0 0 24px #ff4d2e", stagger: 0.12, duration: 0.3 }, 3.2);
+      // Reset for Sora
+      tl.to(eyes, { backgroundColor: "#1e293b", borderColor: "#334155", boxShadow: "none", duration: 0.25 }, 5.8);
+      // One eye barely cracks then shuts
+      tl.to("#eye1", { backgroundColor: "#38bdf8", boxShadow: "0 0 16px #38bdf8", duration: 0.3 }, 6.3);
+      tl.to("#eye1", { backgroundColor: "#1e293b", boxShadow: "none", duration: 0.3 }, 7.6);
+
+      // Rank F stamp
+      tl.fromTo("#s2-rankf", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 8.6);
+      tl.to("#s2-rankf", { opacity: 0, scale: 0.85, duration: 0.3 }, 11.2);
+
+      // Nighttime secret: all 6 eyes ignite cyan-emerald
+      tl.to(eyes, { backgroundColor: "#22f59a", borderColor: "#a7f3d0", boxShadow: "0 0 32px #22f59a", stagger: 0.15, duration: 0.4 }, 12.2);
+      tl.fromTo("#s2-awake", { y: 20, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 13.0);
+
+      // Captions synced to vo2.mp3 (15.912s)
+      tl.fromTo("#s2-cap1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 0.1);
+      tl.to("#s2-cap1", { opacity: 0, duration: 0.2 }, 3.1);
+
+      tl.fromTo("#s2-cap2", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 3.3);
+      tl.to("#s2-cap2", { opacity: 0, duration: 0.2 }, 8.4);
+
+      tl.fromTo("#s2-cap3", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 8.6);
+      tl.to("#s2-cap3", { opacity: 0, duration: 0.25 }, 16.0);
+
+      window.__timelines["scene-2-statue"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

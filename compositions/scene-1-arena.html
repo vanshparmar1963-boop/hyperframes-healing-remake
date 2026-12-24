@@ -1,0 +1,196 @@
+<template>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #060913;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .bg-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.72) contrast(1.08);
+      will-change: transform;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 35%, rgba(5, 8, 18, 0.85) 100%);
+      pointer-events: none;
+    }
+    .fighters-row {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card {
+      width: 520px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(10, 14, 26, 0.88);
+      border: 4px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      will-change: transform, opacity;
+    }
+    .card-cade {
+      border-color: #ff4d2e;
+      box-shadow: 0 0 50px rgba(255, 77, 46, 0.45), 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .card-sora {
+      border-color: #22f59a;
+      box-shadow: 0 0 50px rgba(34, 245, 154, 0.45), 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .card img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-footer {
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .char-name {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+    .badge {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+    .badge-s { background: #ff4d2e; color: #fff; }
+    .badge-f { background: #1e293b; color: #22f59a; border: 2px solid #22f59a; }
+    .vs-pill {
+      padding: 18px 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #090d16;
+      font-size: 46px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 40px rgba(250, 204, 21, 0.65);
+      will-change: transform, opacity;
+    }
+    .ninth-banner {
+      position: absolute;
+      left: 50%;
+      top: 660px;
+      transform: translateX(-50%);
+      padding: 14px 36px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.92);
+      color: #04130c;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 45px rgba(34, 245, 154, 0.8);
+      opacity: 0;
+    }
+    .caption-box {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 88px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .caption-line {
+      display: inline-block;
+      padding: 16px 32px;
+      border-radius: 16px;
+      background: rgba(6, 9, 19, 0.82);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.3;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+    }
+    .hl-gold { color: #facc15; }
+    .hl-green { color: #22f59a; }
+    .hl-red { color: #ff6b4a; }
+  </style>
+
+  <div id="root" data-composition-id="scene-1-arena" data-start="0" data-duration="14.5" data-width="1920" data-height="1080">
+    <div class="bg-wrap">
+      <img id="s1-bg" class="bg-img" src="assets/images/arena.jpg" alt="Colosseum Arena" />
+      <div class="vignette"></div>
+    </div>
+
+    <div class="fighters-row">
+      <div id="s1-cade" class="card card-cade">
+        <img src="assets/images/cade.jpg" alt="Cade Rank S" />
+        <div class="card-footer">
+          <span class="char-name">CADE</span>
+          <span class="badge badge-s">RANK S · FIRE (50/DAY)</span>
+        </div>
+      </div>
+
+      <div id="s1-vs" class="vs-pill">VS</div>
+
+      <div id="s1-sora" class="card card-sora">
+        <img src="assets/images/sora.jpg" alt="Sora Rank F" />
+        <div class="card-footer">
+          <span class="char-name">SORA</span>
+          <span class="badge badge-f">RANK F · HEAL (8/DAY)</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s1-ninth" class="ninth-banner">9TH FIREBALL — HEALED!</div>
+
+    <div class="caption-box">
+      <div id="s1-cap1" class="caption-line">My <span class="hl-green">healing ability</span> was ranked the <span class="hl-red">worst</span> in the entire academy.</div>
+      <div id="s1-cap2" class="caption-line">Cade throws <span class="hl-red">Rank-S fire fifty times a day</span>—nobody lasts past three.</div>
+      <div id="s1-cap3" class="caption-line">I was only supposed to heal <span class="hl-gold">eight times</span>. He threw the ninth... and I healed that, too.</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#s1-bg", { scale: 1.0 }, { scale: 1.09, duration: 14.5, ease: "none" }, 0);
+      tl.fromTo("#s1-cade", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.2);
+      tl.fromTo("#s1-sora", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.35);
+      tl.fromTo("#s1-vs", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0.55);
+
+      // Ninth fireball healed pop
+      tl.fromTo("#s1-ninth", { y: 24, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 10.6);
+
+      // Captions synced to vo1.mp3 (13.896s)
+      tl.fromTo("#s1-cap1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 0.1);
+      tl.to("#s1-cap1", { opacity: 0, duration: 0.2 }, 3.8);
+
+      tl.fromTo("#s1-cap2", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 4.0);
+      tl.to("#s1-cap2", { opacity: 0, duration: 0.2 }, 8.9);
+
+      tl.fromTo("#s1-cap3", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 9.1);
+      tl.to("#s1-cap3", { opacity: 0, duration: 0.25 }, 14.0);
+
+      window.__timelines["scene-1-arena"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #050814;
+        --ink: #ffffff;
+        --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-display);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="64.5"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- Graphics scenes (one sub-composition per scene) -->
+      <div
+        id="scene-1-host"
+        class="clip scene-host"
+        data-composition-id="scene-1-arena"
+        data-start="0"
+        data-duration="14.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-1-arena.html"
+      ></div>
+      <div
+        id="scene-2-host"
+        class="clip scene-host"
+        data-composition-id="scene-2-statue"
+        data-start="14.5"
+        data-duration="16.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-2-statue.html"
+      ></div>
+      <div
+        id="scene-3-host"
+        class="clip scene-host"
+        data-composition-id="scene-3-infirmary"
+        data-start="31.0"
+        data-duration="15.2"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-3-infirmary.html"
+      ></div>
+      <div
+        id="scene-4-host"
+        class="clip scene-host"
+        data-composition-id="scene-4-infinity"
+        data-start="46.2"
+        data-duration="8.0"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-4-infinity.html"
+      ></div>
+      <div
+        id="scene-5-host"
+        class="clip scene-host"
+        data-composition-id="scene-5-climax"
+        data-start="54.2"
+        data-duration="10.3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-composition-src="compositions/scene-5-climax.html"
+      ></div>
+
+      <!-- Voiceover narration tracks -->
+      <audio id="vo-1" class="clip" src="assets/audio/vo1.mp3" data-start="0" data-duration="13.9" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-2" class="clip" src="assets/audio/vo2.mp3" data-start="14.5" data-duration="15.9" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-3" class="clip" src="assets/audio/vo3.mp3" data-start="31.0" data-duration="14.6" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-4" class="clip" src="assets/audio/vo4.mp3" data-start="46.2" data-duration="7.25" data-track-index="1" data-volume="1.0"></audio>
+      <audio id="vo-5" class="clip" src="assets/audio/vo5.mp3" data-start="54.2" data-duration="9.22" data-track-index="1" data-volume="1.0"></audio>
+
+      <!-- Sound effects -->
+      <audio id="sfx-whoosh-1" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="0.1" data-duration="1.5" data-track-index="2" data-volume="0.55"></audio>
+      <audio id="sfx-impact-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="10.6" data-duration="1.8" data-track-index="2" data-volume="0.65"></audio>
+      <audio id="sfx-chime-2" class="clip" src="assets/sfx/chime.mp3" data-start="26.7" data-duration="1.8" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-sparkle-4" class="clip" src="assets/sfx/sparkle.mp3" data-start="50.2" data-duration="1.8" data-track-index="2" data-volume="0.7"></audio>
+      <audio id="sfx-impact-5" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="59.2" data-duration="2.0" data-track-index="2" data-volume="0.75"></audio>
+
+      <!-- Background music -->
+      <audio id="bgm-main" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="64.5" data-track-index="3" data-volume="0.45"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
