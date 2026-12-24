@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="700" viewBox="-110 -340 220 350">
+  <defs>
+    <linearGradient id="arb-robe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a0f1c"/>
+      <stop offset="45%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="arb-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <path d="M-58,-220 L58,-220 L84,0 L-84,0 Z" fill="url(#arb-robe)" stroke="url(#arb-gold)" stroke-width="5"/>
+  <path d="M-20,-215 L0,-10 L20,-215" fill="none" stroke="url(#arb-gold)" stroke-width="4" opacity="0.85"/>
+  <path d="M-84,-208 Q-60,-238 -36,-205 L-42,-168 L-88,-178 Z" fill="#1e293b" stroke="url(#arb-gold)" stroke-width="4"/>
+  <path d="M84,-208 Q60,-238 36,-205 L42,-168 L88,-178 Z" fill="#1e293b" stroke="url(#arb-gold)" stroke-width="4"/>
+  <path d="M-54,-220 L-62,-285 Q0,-342 62,-285 L54,-220 Z" fill="url(#arb-robe)" stroke="url(#arb-gold)" stroke-width="4"/>
+  <ellipse cx="0" cy="-262" rx="34" ry="38" fill="#04060c"/>
+  <ellipse cx="-13" cy="-268" rx="6" ry="3.5" fill="#fde047"/>
+  <ellipse cx="13" cy="-268" rx="6" ry="3.5" fill="#fde047"/>
+  <path d="M-18,-252 Q0,-257 18,-252 L24,-222 Q12,-206 0,-186 Q-12,-206 -24,-222 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M-14,-248 Q0,-240 14,-248" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+  <g transform="translate(82, -160)">
+    <rect x="-24" y="-34" width="48" height="68" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+    <rect x="-30" y="-40" width="60" height="9" rx="4" fill="#b45309"/>
+    <rect x="-30" y="31" width="60" height="9" rx="4" fill="#b45309"/>
+    <line x1="-14" y1="-16" x2="14" y2="-16" stroke="#b45309" stroke-width="2.5"/>
+    <line x1="-14" y1="-4" x2="14" y2="-4" stroke="#b45309" stroke-width="2.5"/>
+    <line x1="-14" y1="8" x2="8" y2="8" stroke="#b45309" stroke-width="2.5"/>
+  </g>
+</svg>
